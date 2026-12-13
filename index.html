@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>TET-1 ગુજરાતી વ્યાકરણ — સ્માર્ટ સ્ટડી એપ</title>
+  <title>TET-1 ગુજરાતી વ્યાકરણ — સ્માર્ટ સ્ટડી એપ (Demo)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -84,277 +84,87 @@
       animation: fadeSlideUp 0.25s ease-out forwards;
     }
     @keyframes pulseBorder {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.4); }
-      50% { box-shadow: 0 0 0 8px rgba(245, 158, 11, 0); }
+      0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4); }
+      50% { box-shadow: 0 0 0 6px rgba(239, 68, 68, 0); }
     }
-    .pulse-ring {
-      animation: pulseBorder 2s infinite;
+    .urgent-timer {
+      animation: pulseBorder 1.5s infinite;
     }
   </style>
 </head>
 <body class="bg-slate-100 min-h-screen flex justify-center">
 
-  <!-- ===================================================================== -->
-  <!-- 1. FULL ACCESS UNLOCK MODAL (ગમે ત્યારે પાસવર્ડ નાખી ફુલ એક્સેસ લેવા)  -->
-  <!-- ===================================================================== -->
-  <div id="quick-unlock-modal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-    <div class="w-full max-w-md bg-white rounded-3xl shadow-2xl overflow-hidden border border-indigo-200 animate-view">
-      <div class="bg-gradient-to-r from-indigo-900 via-indigo-800 to-amber-700 p-5 text-center text-white relative">
-        <button onclick="closeQuickUnlockModal()" class="absolute top-3.5 right-3.5 bg-white/15 hover:bg-white/25 text-white w-8 h-8 rounded-full text-xs font-extrabold flex items-center justify-center">
-          ✕
-        </button>
-        <div class="w-14 h-14 mx-auto rounded-2xl bg-white/15 flex items-center justify-center text-2xl border border-amber-300/50 shadow-inner">
-          👑
+  <!-- =========================================================
+       PERMANENT DEMO LOCK OVERLAY (5 MINUTES EXPIRY)
+  ========================================================== -->
+  <div id="demo-lock-screen" class="hidden fixed inset-0 z-[9999] bg-slate-950/95 backdrop-blur-xl flex items-center justify-center p-4 overflow-y-auto">
+    <div class="w-full max-w-md bg-white rounded-3xl shadow-2xl border-2 border-amber-400 overflow-hidden animate-view my-auto">
+      
+      <!-- Top Lock Banner -->
+      <div class="bg-gradient-to-r from-rose-700 via-red-700 to-amber-700 text-white px-5 py-6 text-center relative">
+        <div class="w-16 h-16 rounded-2xl bg-white/15 backdrop-blur-md border border-white/30 flex items-center justify-center text-3xl mx-auto mb-3 shadow-lg">
+          🔒
         </div>
-        <h2 class="text-base font-extrabold mt-2.5">ફુલ વર્ઝન અનલોક કરો</h2>
-        <p class="text-[11px] text-indigo-100 mt-0.5">TET-1 ગુજરાતી વ્યાકરણ • લાઇફટાઇમ અનલિમિટેડ એક્સેસ</p>
+        <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider bg-amber-400 text-slate-950 px-3 py-1 rounded-full mb-2">
+          ડેમો સમય સમાપ્ત (૦૫:૦૦ મિનિટ પૂર્ણ)
+        </span>
+        <h2 class="text-xl font-extrabold leading-snug">આ એપ્લિકેશન લોક થઈ ગઈ છે!</h2>
+        <p class="text-xs text-rose-100 mt-1">તમારો ૫ મિનિટનો ફ્રી ડેમો ટ્રાયલ સમય પૂરો થઈ ગયો છે.</p>
       </div>
 
-      <div class="p-5 space-y-4">
-        <div class="bg-indigo-50/70 border border-indigo-100 rounded-2xl p-3.5 text-center space-y-2">
-          <p class="text-xs text-slate-700 leading-relaxed">
-            સંપૂર્ણ બુક (બધા ૯ પ્રકરણ, ૨૨ ફ્લેશકાર્ડ અને ૨૨ MCQ ટેસ્ટ) અનલિમિટેડ સમય માટે વાપરવા WhatsApp પર સંપર્ક કરીને <strong>ફુલ એક્સેસ પાસવર્ડ</strong> મેળવો.
+      <!-- Lock Body & Purchase Message -->
+      <div class="p-5 space-y-4 text-center">
+        <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 space-y-2">
+          <p class="text-sm font-extrabold text-slate-900 leading-relaxed">
+            “તમારે જો આ <span class="text-indigo-800">TET-1 ગુજરાતી વ્યાકરણ</span> સંપૂર્ણ એપ્લિકેશન ખરીદવી હોય તો નીચે આપેલા મોબાઈલ નંબર પર <span class="text-emerald-700">WhatsApp</span> કરો અને આ એપ્લિકેશન પૂરી ખરીદો.”
           </p>
-          <button onclick="openWhatsApp('buy_full')" class="w-full py-3 px-4 bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white rounded-xl font-extrabold text-xs shadow-md flex items-center justify-center gap-2 transition">
-            <span class="text-base">💬</span>
-            <span>WhatsApp પર સંપર્ક કરો (પાસવર્ડ / ફુલ ફાઈલ મેળવો)</span>
-          </button>
+          <div class="inline-flex items-center justify-center gap-2 bg-white border border-amber-300 px-4 py-2 rounded-xl shadow-xs">
+            <span class="text-base">📱</span>
+            <span class="text-base font-extrabold text-indigo-950 tracking-wide">8780840386</span>
+          </div>
         </div>
 
-        <div class="space-y-2">
-          <label class="block text-xs font-extrabold text-slate-800 text-center">
-            🔑 અનલોક પાસવર્ડ દાખલ કરો:
-          </label>
-          <div class="flex gap-2">
-            <input
-              type="text"
-              id="quick-unlock-input"
-              onkeydown="if(event.key==='Enter') unlockFullVersion('quick')"
-              placeholder="પાસવર્ડ લખો..."
-              class="flex-1 px-3.5 py-3 rounded-xl bg-slate-50 border-2 border-slate-200 focus:border-indigo-600 focus:bg-white focus:outline-none text-xs font-extrabold uppercase text-center tracking-wider"
-            />
-            <button onclick="unlockFullVersion('quick')" class="px-4 py-3 bg-indigo-700 hover:bg-indigo-800 text-white rounded-xl font-extrabold text-xs shadow-sm transition">
-              અનલોક કરો
-            </button>
-          </div>
-          <p id="quick-unlock-error" class="hidden text-xs font-bold text-rose-600 text-center bg-rose-50 py-1.5 px-2.5 rounded-lg"></p>
+        <!-- Features Included in Full Version -->
+        <div class="bg-slate-50 rounded-2xl p-3.5 border border-slate-200 text-left space-y-1.5 text-xs">
+          <div class="font-extrabold text-indigo-900 mb-1">✨ સંપૂર્ણ (Full) એપ્લિકેશનમાં શું મળશે?</div>
+          <div class="flex items-center gap-2 text-slate-700"><span class="text-emerald-600 font-bold">✓</span> <span>કોઈ પણ સમય મર્યાદા વગર લાઈફટાઈમ એક્સેસ</span></div>
+          <div class="flex items-center gap-2 text-slate-700"><span class="text-emerald-600 font-bold">✓</span> <span>GCERT ધોરણ ૧ થી ૫ આધારિત તમામ ૯ પ્રકરણ</span></div>
+          <div class="flex items-center gap-2 text-slate-700"><span class="text-emerald-600 font-bold">✓</span> <span>૨૨+ ઇન્ટરેક્ટિવ ફ્લેશકાર્ડ અને પ્રેક્ટિસ મોક ટેસ્ટ</span></div>
+          <div class="flex items-center gap-2 text-slate-700"><span class="text-emerald-600 font-bold">✓</span> <span>ઓફલાઈન અને મોબાઈલ-ફ્રેન્ડલી સ્માર્ટ રિવિઝન</span></div>
         </div>
+
+        <!-- Direct WhatsApp CTA Button -->
+        <a id="whatsapp-buy-btn" href="https://wa.me/918780840386?text=%E0%AA%A8%E0%AA%AE%E0%AA%B8%E0%AB%8D%E0%AA%A4%E0%AB%87%2C%20%E0%AA%AE%E0%AA%BE%E0%AA%B0%E0%AB%87%20TET-1%20%E0%AA%97%E0%AB%81%E0%AA%9C%E0%AA%B0%E0%AA%BE%E0%AA%A4%E0%AB%80%20%E0%AA%B5%E0%AB%8D%E0%AA%AF%E0%AA%BE%E0%AA%95%E0%AA%B0%E0%AA%A3%20%E0%AA%B8%E0%AA%82%E0%AA%AA%E0%AB%82%E0%AA%B0%E0%AB%8D%E0%AA%A3%20%E0%AA%8F%E0%AA%AA%E0%AB%8D%E0%AA%B2%E0%AA%BF%E0%AA%95%E0%AB%87%E0%AA%B6%E0%AA%A8%20%E0%AA%96%E0%AA%B0%E0%AB%80%E0%AA%A6%E0%AA%B5%E0%AB%80%20%E0%AA%9B%E0%AB%87.%20%E0%AA%95%E0%AB%83%E0%AA%AA%E0%AA%BE%20%E0%AA%95%E0%AA%B0%E0%AB%80%E0%AA%A8%E0%AB%87%20%E0%AA%AE%E0%AA%BE%E0%AA%B9%E0%AA%BF%E0%AA%A4%E0%AB%80%20%E0%AA%86%E0%AA%AA%E0%AA%B6%E0%AB%8B." target="_blank" rel="noopener noreferrer" class="w-full py-4 px-5 bg-gradient-to-r from-emerald-600 to-green-600 hover:from-emerald-700 hover:to-green-700 text-white rounded-2xl font-extrabold text-sm shadow-lg shadow-emerald-600/30 flex items-center justify-center gap-2.5 transition transform active:scale-95">
+          <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zM12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2.546 20.2c-.151.512.318.983.83.833l3.038-.89A9.956 9.956 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/></svg>
+          <span>પૂરી એપ્લિકેશન ખરીદી કરવા WhatsApp પર મેસેજ કરો</span>
+        </a>
+
+        <p class="text-[11px] text-slate-500 leading-relaxed">
+          નોંધ: ડેમો સમય પૂર્ણ થઈ ગયો હોવાથી આ એપ્લિકેશન હવે ફરીથી ખુલશે નહીં. સંપૂર્ણ એપ્લિકેશન મેળવવા ઉપરના બટન પર ક્લિક કરીને WhatsApp દ્વારા સંપર્ક કરો.
+        </p>
       </div>
     </div>
   </div>
 
-  <!-- ===================================================================== -->
-  <!-- 2. POST-DEMO EXPIRED LOCK SCREEN (૫ મિનિટ ડેમો પૂર્ણ થયાની લોક સ્ક્રીન) -->
-  <!-- ===================================================================== -->
-  <div id="expired-screen" class="hidden fixed inset-0 z-50 bg-slate-950/95 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
-    <div class="w-full max-w-md bg-white rounded-3xl shadow-2xl overflow-hidden border-2 border-amber-400 animate-view">
-      <div class="bg-gradient-to-r from-rose-700 via-red-700 to-amber-700 p-6 text-center text-white">
-        <div onclick="handleSecretLogoTap()" class="w-16 h-16 mx-auto rounded-2xl bg-white/15 flex items-center justify-center text-3xl border border-white/30 shadow-inner cursor-pointer select-none">
-          ⏳
-        </div>
-        <h2 class="text-lg sm:text-xl font-extrabold mt-3 tracking-tight">તમારો ૫ મિનિટનો ફ્રી ડેમો સમય પૂર્ણ થયો છે!</h2>
-        <p class="text-xs text-rose-100 mt-1">TET-1 ગુજરાતી વ્યાકરણ — સ્માર્ટ સ્ટડી એપ</p>
-      </div>
-
-      <div class="p-6 space-y-4">
-        <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 text-center space-y-2.5">
-          <p class="text-xs sm:text-sm font-bold text-slate-800 leading-relaxed">
-            તમારો ૫ મિનિટનો ફ્રી ડેમો સમય પૂર્ણ થયો છે! સંપૂર્ણ બુક અને અનલિમિટેડ એક્સેસ મેળવવા માટે નીચે આપેલ WhatsApp બટન દ્વારા સંપર્ક કરો.
-          </p>
-          <div class="flex flex-wrap justify-center gap-1.5 pt-1 text-[11px] font-bold text-amber-900">
-            <span class="bg-white px-2.5 py-1 rounded-lg border border-amber-200">✓ સંપૂર્ણ ૯ પ્રકરણ</span>
-            <span class="bg-white px-2.5 py-1 rounded-lg border border-amber-200">✓ ૨૨ ફ્લેશકાર્ડ</span>
-            <span class="bg-white px-2.5 py-1 rounded-lg border border-amber-200">✓ ૨૨ MCQ ટેસ્ટ</span>
-            <span class="bg-white px-2.5 py-1 rounded-lg border border-amber-200">✓ લાઇફટાઇમ એક્સેસ</span>
-          </div>
-        </div>
-
-        <!-- Big Green WhatsApp Buy Button -->
-        <button onclick="openWhatsApp('buy_full')" class="w-full py-4 px-4 bg-emerald-600 hover:bg-emerald-700 active:scale-[0.98] text-white rounded-2xl font-extrabold text-sm shadow-xl shadow-emerald-200 flex items-center justify-center gap-2 transition pulse-ring">
-          <span class="text-xl">💬</span>
-          <span>WhatsApp પર સંપર્ક કરો (પાસવર્ડ / ફુલ ફાઈલ મેળવો)</span>
-        </button>
-
-        <!-- Full Version Unlock Box -->
-        <div class="border-t border-slate-200 pt-4 space-y-2.5">
-          <label class="block text-xs font-extrabold text-indigo-950 text-center">
-            🔑 અનલોક પાસવર્ડ દાખલ કરો (WhatsApp પર મેળવેલ પાસવર્ડ):
-          </label>
-          <div class="flex gap-2">
-            <input
-              type="text"
-              id="full-unlock-input"
-              onkeydown="if(event.key==='Enter') unlockFullVersion('expired')"
-              placeholder="પાસવર્ડ લખો..."
-              class="flex-1 px-3.5 py-3 rounded-xl bg-slate-50 border-2 border-slate-200 focus:border-indigo-600 focus:bg-white focus:outline-none text-xs font-extrabold uppercase text-center tracking-wider"
-            />
-            <button onclick="unlockFullVersion('expired')" class="px-4 py-3 bg-indigo-700 hover:bg-indigo-800 text-white rounded-xl font-extrabold text-xs shadow-sm transition">
-              અનલોક કરો
-            </button>
-          </div>
-          <p id="expired-error-msg" class="hidden text-xs font-bold text-rose-600 text-center bg-rose-50 py-1.5 px-2.5 rounded-lg"></p>
-        </div>
-
-        <div class="text-center pt-1">
-          <button onclick="openAdminPinPrompt()" class="text-[11px] font-semibold text-slate-400 hover:text-indigo-600 transition">
-            ⚙️ વિક્રેતા સેટિંગ્સ
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ===================================================================== -->
-  <!-- 3. ADMIN PIN MODAL (એડમિન પિન ચકાસણી મોડલ)                            -->
-  <!-- ===================================================================== -->
-  <div id="admin-pin-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="w-full max-w-xs bg-white rounded-3xl p-5 shadow-2xl border border-slate-200 space-y-3.5 animate-view">
-      <div class="text-center">
-        <div class="w-12 h-12 rounded-2xl bg-indigo-100 text-indigo-800 flex items-center justify-center text-2xl mx-auto">🛡️</div>
-        <h3 class="text-base font-extrabold text-slate-900 mt-2">વિક્રેતા / એડમિન લોગિન</h3>
-        <p class="text-[11px] text-slate-500 mt-0.5">એડમિન પિન દાખલ કરો (ડિફોલ્ટ: 9999)</p>
-      </div>
-      <input
-        type="password"
-        id="admin-pin-input"
-        onkeydown="if(event.key==='Enter') verifyAdminPin()"
-        placeholder="****"
-        maxlength="8"
-        class="w-full px-4 py-3 rounded-xl bg-slate-100 border border-slate-300 text-center text-base font-extrabold tracking-widest focus:outline-none focus:border-indigo-600"
-      />
-      <p id="admin-pin-error" class="hidden text-xs font-bold text-rose-600 text-center"></p>
-      <div class="grid grid-cols-2 gap-2">
-        <button onclick="closeAdminPinModal()" class="py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">રદ કરો</button>
-        <button onclick="verifyAdminPin()" class="py-2.5 rounded-xl bg-indigo-700 text-white text-xs font-extrabold">ખોલો →</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ===================================================================== -->
-  <!-- 4. SELLER / ADMIN PANEL OVERLAY (ગુપ્ત વિક્રેતા / એડમિન પેનલ)          -->
-  <!-- ===================================================================== -->
-  <div id="admin-panel-modal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-3 overflow-y-auto">
-    <div class="w-full max-w-md bg-slate-50 rounded-3xl shadow-2xl border border-slate-200 overflow-hidden my-auto max-h-[92vh] flex flex-col animate-view">
-      <!-- Admin Header -->
-      <div class="bg-gradient-to-r from-slate-900 to-indigo-950 text-white px-4 py-3.5 flex items-center justify-between">
-        <div>
-          <h2 class="text-sm font-extrabold flex items-center gap-1.5">
-            <span>⚙️</span> વિક્રેતા / એડમિન કંટ્રોલ પેનલ
-          </h2>
-          <p class="text-[10px] text-indigo-200">WhatsApp નંબર, ગ્રાહક ફુલ-એક્સેસ પાસવર્ડ અને ફાઈલ એક્સપોર્ટ</p>
-        </div>
-        <button onclick="closeAdminPanel()" class="bg-white/15 hover:bg-white/25 text-white px-3 py-1.5 rounded-xl text-xs font-extrabold">
-          ✕ બંધ કરો
-        </button>
-      </div>
-
-      <!-- Scrollable Admin Body -->
-      <div class="p-4 space-y-4 overflow-y-auto text-xs">
-
-        <!-- Section A: Seller WhatsApp Number -->
-        <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-xs space-y-2">
-          <div class="font-extrabold text-indigo-950 flex items-center justify-between">
-            <span>(અ) તમારો WhatsApp નંબર સેટ કરો</span>
-            <span class="text-[10px] bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-md">સંપર્ક લિંક</span>
-          </div>
-          <p class="text-[11px] text-slate-500">દેશના કોડ સાથે નંબર લખો (દા.ત. <code>919876543210</code>):</p>
-          <div class="flex gap-2">
-            <input type="text" id="admin-whatsapp-input" placeholder="919876543210" class="flex-1 px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 font-bold text-slate-900 focus:outline-none focus:border-indigo-600" />
-            <button onclick="saveAdminWhatsApp()" class="px-3.5 py-2 bg-emerald-600 text-white rounded-xl font-extrabold">સેવ કરો</button>
-          </div>
-        </div>
-
-        <!-- Section B: Generate New Customer Full-Access Password & Custom HTML Export -->
-        <div class="bg-white p-3.5 rounded-2xl border-2 border-indigo-200 shadow-xs space-y-2.5">
-          <div class="font-extrabold text-indigo-950 flex items-center justify-between">
-            <span>(બ) ગ્રાહક માટે નવો ફુલ-એક્સેસ પાસવર્ડ અને ફાઈલ</span>
-            <span class="text-[10px] bg-amber-100 text-amber-800 px-2 py-0.5 rounded-md">કસ્ટમર બિલ્ડર</span>
-          </div>
-
-          <div class="grid grid-cols-2 gap-2">
-            <div>
-              <label class="block text-[11px] font-bold text-slate-600 mb-1">ગ્રાહકનું નામ:</label>
-              <input type="text" id="cust-name-input" oninput="autoSuggestPassword()" placeholder="દા.ત. રાહુલભાઈ" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 font-bold focus:outline-none focus:border-indigo-600" />
-            </div>
-            <div>
-              <label class="block text-[11px] font-bold text-slate-600 mb-1">એક્સપોર્ટ ફાઈલ મોડ:</label>
-              <select id="cust-export-mode-select" class="w-full px-2.5 py-2 rounded-xl bg-slate-50 border border-slate-300 font-bold text-slate-800 focus:outline-none focus:border-indigo-600">
-                <option value="demo_5min" selected>૫-મિનિટ ડેમો + પાસવર્ડ લોક</option>
-                <option value="pre_unlocked">સીધી ફુલ એક્સેસ (અનલોક ફાઈલ) 👑</option>
-              </select>
-            </div>
-          </div>
-
-          <div>
-            <label class="block text-[11px] font-bold text-slate-600 mb-1">ગ્રાહકનો યુનિક ફુલ-એક્સેસ પાસવર્ડ:</label>
-            <div class="flex gap-1.5">
-              <input type="text" id="cust-pass-input" placeholder="દા.ત. TET-RAHUL26" class="flex-1 px-3 py-2 rounded-xl bg-amber-50/70 border border-amber-300 font-extrabold uppercase tracking-wider text-indigo-950 focus:outline-none focus:border-indigo-600" />
-              <button onclick="generateRandomCustomerPass()" class="px-3 py-2 bg-slate-200 hover:bg-slate-300 text-slate-800 rounded-xl font-bold text-[11px]">🎲 નવો</button>
-            </div>
-          </div>
-
-          <!-- Action Buttons: Add Password + Export Custom HTML File -->
-          <div class="space-y-2 pt-1">
-            <button onclick="addCustomerCredential()" class="w-full py-2.5 px-3 bg-indigo-700 hover:bg-indigo-800 text-white rounded-xl font-extrabold shadow-xs transition">
-              ➕ પાસવર્ડ સેવ કરો અને WhatsApp મેસેજ તૈયાર કરો
-            </button>
-
-            <button onclick="exportSingleCustomerHTML()" class="w-full py-3 px-3 bg-gradient-to-r from-amber-600 to-orange-600 hover:from-amber-700 hover:to-orange-700 text-white rounded-xl font-extrabold shadow-md flex items-center justify-center gap-1.5 transition">
-              <span>📥 ગ્રાહક માટે કસ્ટમ એપ ફાઈલ ડાઉનલોડ કરો (.html)</span>
-            </button>
-            <p class="text-[10px] text-slate-500 text-center">
-              નોંધ: ડાઉનલોડ થયેલી ફાઈલમાં તમારો WhatsApp નંબર અને ગ્રાહકનો યુનિક પાસવર્ડ પહેલેથી સેટ રહેશે.
-            </p>
-          </div>
-
-          <!-- Generated Customer Message Box -->
-          <div id="generated-msg-box" class="hidden bg-emerald-50 border border-emerald-200 rounded-xl p-3 space-y-2">
-            <div class="text-[11px] font-extrabold text-emerald-900">✅ ગ્રાહકને WhatsApp પર મોકલવા તૈયાર મેસેજ:</div>
-            <textarea id="generated-msg-text" rows="5" readonly class="w-full p-2 rounded-lg bg-white border border-emerald-200 text-[11px] font-medium text-slate-800 focus:outline-none"></textarea>
-            <div class="grid grid-cols-2 gap-2">
-              <button onclick="copyGeneratedMsg()" class="py-2 bg-slate-800 text-white rounded-lg font-bold text-[11px]">📋 મેસેજ કોપી કરો</button>
-              <button onclick="shareGeneratedMsgWhatsApp()" class="py-2 bg-emerald-600 text-white rounded-lg font-bold text-[11px]">💬 WhatsApp પર મોકલો</button>
-            </div>
-          </div>
-        </div>
-
-        <!-- Section C: Active Full-Access Passwords List -->
-        <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-xs space-y-2">
-          <div class="font-extrabold text-slate-800 flex items-center justify-between">
-            <span>(ક) સક્રિય ફુલ-એક્સેસ પાસવર્ડ યાદી</span>
-            <span id="admin-pass-count" class="text-[10px] bg-slate-100 text-slate-700 px-2 py-0.5 rounded-md"></span>
-          </div>
-          <div id="admin-credentials-list" class="space-y-1.5 max-h-40 overflow-y-auto"></div>
-        </div>
-
-        <!-- Section D: Testing & Demo Timer Controls -->
-        <div class="bg-rose-50/70 p-3.5 rounded-2xl border border-rose-200 space-y-2">
-          <div class="font-extrabold text-rose-900">(ડ) પરીક્ષણ (Testing) કંટ્રોલ</div>
-          <div class="grid grid-cols-2 gap-2">
-            <button onclick="adminResetDemoTimer()" class="py-2.5 px-2 bg-amber-500 hover:bg-amber-600 text-white rounded-xl font-extrabold text-[11px]">
-              🔄 ડેમો ટાઈમર રીસેટ કરો (પરીક્ષણ માટે)
-            </button>
-            <button onclick="adminExpireDemoNow()" class="py-2.5 px-2 bg-rose-600 hover:bg-rose-700 text-white rounded-xl font-extrabold text-[11px]">
-              ⏳ ડેમો પૂર્ણ કરી લોક જુઓ
-            </button>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </div>
-
-  <!-- ===================================================================== -->
-  <!-- 5. MAIN MOBILE APP CONTAINER (મુખ્ય TET-1 ગુજરાતી વ્યાકરણ એપ)        -->
-  <!-- ===================================================================== -->
-  <div id="main-app-shell" class="w-full max-w-md bg-slate-50 min-h-screen shadow-2xl flex flex-col relative pb-20">
+  <!-- Mobile App Container -->
+  <div id="main-app-container" class="w-full max-w-md bg-slate-50 min-h-screen shadow-2xl flex flex-col relative pb-20">
 
     <!-- Sticky App Header -->
     <header class="sticky top-0 z-30 bg-gradient-to-r from-indigo-900 via-indigo-800 to-amber-700 text-white px-4 pt-3 pb-3.5 rounded-b-2xl shadow-md">
+      <!-- Demo Timer Strip -->
+      <div id="demo-timer-strip" class="flex items-center justify-between bg-slate-950/45 border border-white/20 rounded-xl px-3 py-1.5 mb-2.5 text-xs">
+        <div class="flex items-center gap-1.5 font-bold text-amber-300">
+          <span>⏳</span>
+          <span>ડેમો ટ્રાયલ સમય બાકી:</span>
+        </div>
+        <div id="demo-countdown-display" class="font-extrabold tracking-wider bg-amber-400 text-indigo-950 px-2.5 py-0.5 rounded-lg text-xs">
+          ૦૫:૦૦
+        </div>
+      </div>
+
       <div class="flex items-center justify-between">
         <div class="flex items-center gap-2.5">
-          <!-- Secret 5-tap logo -->
-          <div onclick="handleSecretLogoTap()" class="w-10 h-10 rounded-xl bg-white/15 backdrop-blur-sm flex items-center justify-center border border-white/25 text-amber-300 font-extrabold text-lg shadow-inner cursor-pointer select-none active:scale-95 transition">
+          <div class="w-10 h-10 rounded-xl bg-white/15 backdrop-blur-sm flex items-center justify-center border border-white/25 text-amber-300 font-extrabold text-lg shadow-inner">
             અ
           </div>
           <div>
@@ -379,22 +189,6 @@
       <!-- Progress Bar -->
       <div class="w-full bg-indigo-950/60 h-2 rounded-full mt-2.5 overflow-hidden p-0.5">
         <div id="header-progress-bar" class="bg-gradient-to-r from-amber-400 to-amber-300 h-full rounded-full transition-all duration-500" style="width: 0%"></div>
-      </div>
-
-      <!-- Live Free 5-Minute Demo Countdown / Full Access Status Strip -->
-      <div id="demo-timer-banner" class="mt-2.5 bg-black/25 backdrop-blur-xs border border-white/15 rounded-xl px-2.5 py-1.5 flex items-center justify-between gap-1.5 text-[11px]">
-        <div class="flex items-center gap-1.5 font-extrabold text-amber-200 truncate">
-          <span id="timer-icon">⏱️</span>
-          <span id="demo-timer-text">ફ્રી ડેમો સમય: 05:00</span>
-        </div>
-        <div id="header-demo-actions" class="flex items-center gap-1.5 flex-shrink-0">
-          <button onclick="openQuickUnlockModal()" class="bg-white/20 hover:bg-white/30 text-white font-extrabold px-2 py-0.5 rounded-lg text-[10px] border border-white/25 transition">
-            🔑 ફુલ એક્સેસ
-          </button>
-          <button onclick="openWhatsApp('buy_full')" class="bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold px-2 py-0.5 rounded-lg text-[10px] shadow-xs transition">
-            💬 ખરીદો
-          </button>
-        </div>
       </div>
     </header>
 
@@ -435,474 +229,153 @@
   </div>
 
   <script>
-    // =========================================================================
-    // 0. EMBEDDED CUSTOMER & SELLER CONFIGURATION (CUSTOMIZED ON EXPORT)
-    // =========================================================================
-    /* __EXPORT_CONFIG_START__ */
-    const EMBEDDED_CONFIG = {
-      buildId: 'DEFAULT_DEMO_2026',
-      isSingleCustomerBuild: false,
-      assignedCustomerName: '',
-      preUnlocked: false,
-      demoDurationMinutes: 5,
-      sellerWhatsApp: '919876543210',
-      adminPin: '9999',
-      fullAccessPasswords: [
-        { code: 'TETFULL2026', customer: 'માસ્ટર ફુલ એક્સેસ' }
-      ]
-    };
-    /* __EXPORT_CONFIG_END__ */
+    // =========================================================
+    // 0. 5-MINUTE PERMANENT DEMO LOCK & WHATSAPP REDIRECT SYSTEM
+    // =========================================================
+    const DEMO_DURATION_MS = 5 * 60 * 1000; // 5 Minutes = 300,000 ms
+    const DEMO_LOCK_KEY = 'tet1_guj_demo_locked_perm_v1';
+    const DEMO_START_KEY = 'tet1_guj_demo_start_ts_v1';
+    const DEMO_ELAPSED_KEY = 'tet1_guj_demo_elapsed_ms_v1';
+    const WHATSAPP_NUMBER = '918780840386';
+    const WHATSAPP_MESSAGE = 'તમારે જો એપ્લિકેશન ખરીદવી હોય તો 8780840386 આ મોબાઈલ નંબર પર WhatsApp કરો અને આ એપ્લિકેશન પૂરી ખરીદો. (મને TET-1 ગુજરાતી વ્યાકરણ સંપૂર્ણ એપ્લિકેશન ખરીદવી છે)';
+    const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`;
 
-    // =========================================================================
-    // 1. AUTOMATIC 5-MINUTE FREE DEMO & FULL ACCESS ENGINE
-    // =========================================================================
-    const LICENSE_STORAGE_KEY = `tet1_guj_demo_v3_${EMBEDDED_CONFIG.buildId || 'default'}`;
-    const ADMIN_DATA_STORAGE_KEY = 'tet1_guj_admin_data_v3';
+    let demoInterval = null;
+    let isAppLocked = false;
 
-    let adminConfig = {
-      sellerWhatsApp: EMBEDDED_CONFIG.sellerWhatsApp,
-      adminPin: EMBEDDED_CONFIG.adminPin,
-      fullAccessPasswords: [...EMBEDDED_CONFIG.fullAccessPasswords]
-    };
+    function toGujaratiNum(num) {
+      const gujDigits = ['૦', '૧', '૨', '૩', '૪', '૫', '૬', '૭', '૮', '૯'];
+      return String(num).replace(/\d/g, d => gujDigits[d]);
+    }
 
-    let licenseState = {
-      isFullVersion: Boolean(EMBEDDED_CONFIG.preUnlocked),
-      activeCode: EMBEDDED_CONFIG.preUnlocked ? 'PRE_UNLOCKED' : null,
-      customerName: EMBEDDED_CONFIG.assignedCustomerName || '',
-      expiryTimestamp: null, // Set automatically on first open for 5-minute free demo
-      isExpired: false
-    };
-
-    let countdownInterval = null;
-    let logoTapCount = 0;
-    let logoTapTimer = null;
-
-    function loadSecurityState() {
+    // Read persistent state from both localStorage and window.name (extra refresh resistance)
+    function getLockState() {
       try {
-        if (!EMBEDDED_CONFIG.isSingleCustomerBuild) {
-          const savedAdmin = localStorage.getItem(ADMIN_DATA_STORAGE_KEY);
-          if (savedAdmin) {
-            const parsedAdmin = JSON.parse(savedAdmin);
-            if (parsedAdmin.sellerWhatsApp) adminConfig.sellerWhatsApp = parsedAdmin.sellerWhatsApp;
-            if (Array.isArray(parsedAdmin.fullAccessPasswords) && parsedAdmin.fullAccessPasswords.length > 0) {
-              adminConfig.fullAccessPasswords = parsedAdmin.fullAccessPasswords;
-            }
-          }
-        }
+        if (localStorage.getItem(DEMO_LOCK_KEY) === 'LOCKED_FOREVER') return true;
+        if (window.name && window.name.includes('TET1_DEMO_LOCKED')) return true;
+      } catch (e) {}
+      return false;
+    }
 
-        const savedLic = localStorage.getItem(LICENSE_STORAGE_KEY);
-        if (savedLic) {
-          const parsedLic = JSON.parse(savedLic);
-          licenseState = { ...licenseState, ...parsedLic };
-        }
+    function setPermanentLockState() {
+      try {
+        localStorage.setItem(DEMO_LOCK_KEY, 'LOCKED_FOREVER');
+        localStorage.setItem(DEMO_ELAPSED_KEY, String(DEMO_DURATION_MS));
+        window.name = 'TET1_DEMO_LOCKED';
+      } catch (e) {}
+    }
 
-        // If preUnlocked is embedded in this exported file, force full version
-        if (EMBEDDED_CONFIG.preUnlocked) {
-          licenseState.isFullVersion = true;
-          licenseState.isExpired = false;
-        }
+    function lockApplicationForever(autoOpenWhatsApp = false) {
+      isAppLocked = true;
+      setPermanentLockState();
+      if (demoInterval) clearInterval(demoInterval);
 
-        // Automatically start the 5-minute free demo on first open (no password needed!)
-        if (!licenseState.isFullVersion && !licenseState.expiryTimestamp) {
-          const demoMins = EMBEDDED_CONFIG.demoDurationMinutes || 5;
-          licenseState.expiryTimestamp = Date.now() + demoMins * 60 * 1000;
-          licenseState.isExpired = false;
-          saveLicenseState();
-        }
-      } catch (e) {
-        console.warn('Security state load error:', e);
-        if (!licenseState.isFullVersion && !licenseState.expiryTimestamp) {
-          licenseState.expiryTimestamp = Date.now() + 5 * 60 * 1000;
+      // Hide & wipe main app content so user cannot inspect/use it
+      const mainContainer = document.getElementById('main-app-container');
+      if (mainContainer) {
+        mainContainer.innerHTML = '';
+        mainContainer.style.display = 'none';
+      }
+
+      // Show Lock Screen
+      const lockScreen = document.getElementById('demo-lock-screen');
+      const waBtn = document.getElementById('whatsapp-buy-btn');
+      if (waBtn) waBtn.href = WHATSAPP_URL;
+      if (lockScreen) lockScreen.classList.remove('hidden');
+
+      // Immediately open WhatsApp when 5 minutes expire
+      if (autoOpenWhatsApp) {
+        try {
+          window.location.href = WHATSAPP_URL;
+        } catch (e) {
+          window.open(WHATSAPP_URL, '_blank');
         }
       }
     }
 
-    function saveLicenseState() {
-      try {
-        localStorage.setItem(LICENSE_STORAGE_KEY, JSON.stringify(licenseState));
-      } catch (e) {
-        console.warn('License save error:', e);
+    function initDemoTimerSystem() {
+      // 1. Check immediately on load/refresh if already locked
+      if (getLockState()) {
+        lockApplicationForever(false);
+        return false;
       }
-    }
 
-    function saveAdminConfig() {
+      const now = Date.now();
+      let startTs = null;
+      let savedElapsed = 0;
+
       try {
-        localStorage.setItem(ADMIN_DATA_STORAGE_KEY, JSON.stringify(adminConfig));
-      } catch (e) {
-        console.warn('Admin config save error:', e);
+        startTs = parseInt(localStorage.getItem(DEMO_START_KEY), 10);
+        savedElapsed = parseInt(localStorage.getItem(DEMO_ELAPSED_KEY), 10) || 0;
+      } catch (e) {}
+
+      // If first time opening, record start timestamp
+      if (!startTs || isNaN(startTs)) {
+        startTs = now;
+        try {
+          localStorage.setItem(DEMO_START_KEY, String(startTs));
+        } catch (e) {}
       }
-    }
 
-    function checkLicenseAndRenderGate() {
-      const expiredScreen = document.getElementById('expired-screen');
+      // Calculate total elapsed time (protects against clock manipulation or refreshes)
+      const wallElapsed = Math.max(0, now - startTs);
+      const effectiveElapsed = Math.max(wallElapsed, savedElapsed);
 
-      if (!licenseState.isFullVersion) {
-        const now = Date.now();
-        if (licenseState.isExpired || (licenseState.expiryTimestamp && now >= licenseState.expiryTimestamp)) {
-          licenseState.isExpired = true;
-          saveLicenseState();
-          expiredScreen.classList.remove('hidden');
-          stopCountdownTimer();
+      if (effectiveElapsed >= DEMO_DURATION_MS) {
+        lockApplicationForever(false);
+        return false;
+      }
+
+      // Update display immediately & start 1-second tick
+      function tickDemoTimer() {
+        if (getLockState()) {
+          lockApplicationForever(false);
           return;
         }
-      }
 
-      // Active 5-minute free demo or unlocked full version -> show full app immediately
-      expiredScreen.classList.add('hidden');
-      startOrUpdateDemoTimerUI();
-    }
+        const currentNow = Date.now();
+        const currentElapsed = Math.max(currentNow - startTs, savedElapsed);
+        try {
+          localStorage.setItem(DEMO_ELAPSED_KEY, String(currentElapsed));
+        } catch (e) {}
 
-    function openQuickUnlockModal() {
-      document.getElementById('quick-unlock-input').value = '';
-      document.getElementById('quick-unlock-error').classList.add('hidden');
-      document.getElementById('quick-unlock-modal').classList.remove('hidden');
-      setTimeout(() => document.getElementById('quick-unlock-input').focus(), 100);
-    }
-
-    function closeQuickUnlockModal() {
-      document.getElementById('quick-unlock-modal').classList.add('hidden');
-    }
-
-    function unlockFullVersion(source) {
-      const inputEl = document.getElementById(source === 'quick' ? 'quick-unlock-input' : 'full-unlock-input');
-      const errEl = document.getElementById(source === 'quick' ? 'quick-unlock-error' : 'expired-error-msg');
-      const entered = (inputEl.value || '').trim().toUpperCase();
-
-      if (!entered) {
-        errEl.textContent = '⚠️ કૃપા કરીને અનલોક પાસવર્ડ દાખલ કરો.';
-        errEl.classList.remove('hidden');
-        return;
-      }
-
-      const matched = adminConfig.fullAccessPasswords.find(c => c.code.toUpperCase() === entered);
-      if (!matched) {
-        errEl.textContent = '❌ અમાન્ય પાસવર્ડ! ફુલ એક્સેસ પાસવર્ડ મેળવવા WhatsApp પર સંપર્ક કરો.';
-        errEl.classList.remove('hidden');
-        return;
-      }
-
-      errEl.classList.add('hidden');
-      licenseState.isFullVersion = true;
-      licenseState.isExpired = false;
-      licenseState.activeCode = matched.code;
-      licenseState.customerName = matched.customer || 'ફુલ વર્ઝન ગ્રાહક';
-      licenseState.expiryTimestamp = null;
-
-      saveLicenseState();
-      closeQuickUnlockModal();
-      checkLicenseAndRenderGate();
-      showToast('🎉 અભિનંદન! ફુલ વર્ઝન અનલિમિટેડ એક્સેસ અનલોક થઈ ગઈ છે.');
-    }
-
-    function startOrUpdateDemoTimerUI() {
-      stopCountdownTimer();
-      const timerTextEl = document.getElementById('demo-timer-text');
-      const timerIconEl = document.getElementById('timer-icon');
-      const actionsEl = document.getElementById('header-demo-actions');
-      const bannerEl = document.getElementById('demo-timer-banner');
-
-      if (licenseState.isFullVersion) {
-        timerIconEl.textContent = '👑';
-        const label = licenseState.customerName ? `ફુલ વર્ઝન સક્રિય (${licenseState.customerName})` : 'ફુલ વર્ઝન સક્રિય (લાઇફટાઇમ)';
-        timerTextEl.textContent = label;
-        bannerEl.classList.remove('bg-black/25', 'bg-rose-900/70');
-        bannerEl.classList.add('bg-emerald-900/60', 'border-emerald-400/40');
-        actionsEl.classList.add('hidden');
-        return;
-      }
-
-      actionsEl.classList.remove('hidden');
-
-      const updateTick = () => {
-        const now = Date.now();
-        const remainingMs = (licenseState.expiryTimestamp || now) - now;
+        const remainingMs = DEMO_DURATION_MS - currentElapsed;
 
         if (remainingMs <= 0) {
-          licenseState.isExpired = true;
-          saveLicenseState();
-          stopCountdownTimer();
-          checkLicenseAndRenderGate();
+          lockApplicationForever(true);
           return;
         }
 
         const totalSec = Math.ceil(remainingMs / 1000);
         const mins = Math.floor(totalSec / 60);
         const secs = totalSec % 60;
-        const formatted = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+        const formatted = `${toGujaratiNum(String(mins).padStart(2, '0'))}:${toGujaratiNum(String(secs).padStart(2, '0'))}`;
 
-        timerTextEl.textContent = `ફ્રી ડેમો સમય: ${formatted}`;
+        const displayEl = document.getElementById('demo-countdown-display');
+        const stripEl = document.getElementById('demo-timer-strip');
+        if (displayEl) displayEl.textContent = formatted;
 
-        if (totalSec <= 60) {
-          timerIconEl.textContent = '🚨';
-          bannerEl.classList.remove('bg-black/25');
-          bannerEl.classList.add('bg-rose-900/75', 'border-rose-400/60');
-        } else {
-          timerIconEl.textContent = '⏱️';
-          bannerEl.classList.add('bg-black/25');
-          bannerEl.classList.remove('bg-rose-900/75', 'border-rose-400/60');
+        // Highlight timer in red during last 60 seconds
+        if (totalSec <= 60 && displayEl && stripEl) {
+          displayEl.classList.remove('bg-amber-400', 'text-indigo-950');
+          displayEl.classList.add('bg-rose-600', 'text-white', 'urgent-timer');
         }
-      };
-
-      updateTick();
-      countdownInterval = setInterval(updateTick, 1000);
-    }
-
-    function stopCountdownTimer() {
-      if (countdownInterval) {
-        clearInterval(countdownInterval);
-        countdownInterval = null;
-      }
-    }
-
-    // =========================================================================
-    // 2. WHATSAPP DIRECT CONTACT INTEGRATION
-    // =========================================================================
-    function openWhatsApp(type) {
-      const phone = (adminConfig.sellerWhatsApp || '919876543210').replace(/[^0-9]/g, '');
-      let message = '';
-
-      if (type === 'buy_full') {
-        message = 'નમસ્તે, મેં TET-1 ગુજરાતી વ્યાકરણ ૫ મિનિટની ફ્રી ડેમો એપ જોઈ છે. મારે પૂરી બુક અને ફુલ એક્સેસ પાસવર્ડ / ફુલ ફાઈલ ખરીદવી છે.';
-      } else {
-        message = 'નમસ્તે, TET-1 ગુજરાતી વ્યાકરણ એપ વિશે માહિતી જોઈએ છે.';
       }
 
-      const url = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
-      window.open(url, '_blank');
+      tickDemoTimer();
+      demoInterval = setInterval(tickDemoTimer, 1000);
+
+      // Detect tab switching / returning to app
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) tickDemoTimer();
+      });
+
+      return true;
     }
 
-    // =========================================================================
-    // 3. SECRET SELLER / ADMIN PANEL & SINGLE-CUSTOMER EXPORT
-    // =========================================================================
-    function handleSecretLogoTap() {
-      logoTapCount += 1;
-      clearTimeout(logoTapTimer);
-      logoTapTimer = setTimeout(() => {
-        logoTapCount = 0;
-      }, 1800);
-
-      if (logoTapCount >= 5) {
-        logoTapCount = 0;
-        openAdminPinPrompt();
-      }
-    }
-
-    function openAdminPinPrompt() {
-      document.getElementById('admin-pin-input').value = '';
-      document.getElementById('admin-pin-error').classList.add('hidden');
-      document.getElementById('admin-pin-modal').classList.remove('hidden');
-      setTimeout(() => document.getElementById('admin-pin-input').focus(), 100);
-    }
-
-    function closeAdminPinModal() {
-      document.getElementById('admin-pin-modal').classList.add('hidden');
-    }
-
-    function verifyAdminPin() {
-      const pin = (document.getElementById('admin-pin-input').value || '').trim();
-      const err = document.getElementById('admin-pin-error');
-      if (pin === adminConfig.adminPin) {
-        closeAdminPinModal();
-        openAdminPanel();
-      } else {
-        err.textContent = '❌ ખોટો એડમિન પિન!';
-        err.classList.remove('hidden');
-      }
-    }
-
-    function openAdminPanel() {
-      document.getElementById('admin-whatsapp-input').value = adminConfig.sellerWhatsApp;
-      generateRandomCustomerPass();
-      renderAdminCredentialsList();
-      document.getElementById('admin-panel-modal').classList.remove('hidden');
-    }
-
-    function closeAdminPanel() {
-      document.getElementById('admin-panel-modal').classList.add('hidden');
-    }
-
-    function saveAdminWhatsApp() {
-      const raw = (document.getElementById('admin-whatsapp-input').value || '').replace(/[^0-9]/g, '');
-      if (raw.length < 10) {
-        showToast('⚠️ કૃપા કરીને દેશના કોડ સાથે સાચો WhatsApp નંબર લખો.');
-        return;
-      }
-      adminConfig.sellerWhatsApp = raw;
-      saveAdminConfig();
-      showToast('✅ તમારો WhatsApp નંબર સેવ થઈ ગયો છે!');
-    }
-
-    function autoSuggestPassword() {
-      const nameRaw = (document.getElementById('cust-name-input').value || '').trim();
-      const englishClean = nameRaw.replace(/[^a-zA-Z]/g, '').toUpperCase().slice(0, 6);
-      const randNum = Math.floor(10 + Math.random() * 89);
-      if (englishClean.length >= 2) {
-        document.getElementById('cust-pass-input').value = `TET-${englishClean}${randNum}`;
-      }
-    }
-
-    function generateRandomCustomerPass() {
-      const rand = Math.floor(1000 + Math.random() * 9000);
-      document.getElementById('cust-pass-input').value = `TET-${rand}`;
-    }
-
-    function addCustomerCredential() {
-      const custName = (document.getElementById('cust-name-input').value || '').trim() || 'નવા ગ્રાહક';
-      const passCode = (document.getElementById('cust-pass-input').value || '').trim().toUpperCase();
-
-      if (!passCode || passCode.length < 3) {
-        showToast('⚠️ કૃપા કરીને ઓછામાં ઓછા ૩ અક્ષરનો પાસવર્ડ લખો.');
-        return;
-      }
-
-      const existingIdx = adminConfig.fullAccessPasswords.findIndex(c => c.code.toUpperCase() === passCode);
-      const newObj = {
-        code: passCode,
-        customer: custName
-      };
-
-      if (existingIdx !== -1) {
-        adminConfig.fullAccessPasswords[existingIdx] = newObj;
-      } else {
-        adminConfig.fullAccessPasswords.unshift(newObj);
-      }
-
-      saveAdminConfig();
-      renderAdminCredentialsList();
-
-      const msg = `નમસ્તે ${custName},\n\n*TET-1 ગુજરાતી વ્યાકરણ — સ્માર્ટ સ્ટડી એપ* ના ફુલ વર્ઝન (લાઇફટાઇમ અનલિમિટેડ એક્સેસ) માટે તમારો અનલોક પાસવર્ડ નીચે મુજબ છે:\n\n🔑 *ફુલ એક્સેસ પાસવર્ડ:* ${passCode}\n\nએપમાં *"🔑 ફુલ એક્સેસ"* બટન પર ક્લિક કરીને અથવા ડેમો પૂરો થયા પછી આ પાસવર્ડ નાખીને પૂરી બુક અનલોક કરો. આભાર!`;
-
-      document.getElementById('generated-msg-text').value = msg;
-      document.getElementById('generated-msg-box').classList.remove('hidden');
-      showToast(`✅ ગ્રાહક "${custName}" નો ફુલ-એક્સેસ પાસવર્ડ સેવ થઈ ગયો!`);
-    }
-
-    function copyGeneratedMsg() {
-      const textarea = document.getElementById('generated-msg-text');
-      textarea.select();
-      textarea.setSelectionRange(0, 99999);
-      try {
-        document.execCommand('copy');
-        showToast('📋 મેસેજ કોપી થઈ ગયો! હવે WhatsApp પર પેસ્ટ કરીને મોકલો.');
-      } catch (e) {
-        showToast('⚠️ કોપી કરવામાં મુશ્કેલી આવી, મેન્યુઅલી કોપી કરો.');
-      }
-    }
-
-    function shareGeneratedMsgWhatsApp() {
-      const msg = document.getElementById('generated-msg-text').value;
-      const url = `https://wa.me/?text=${encodeURIComponent(msg)}`;
-      window.open(url, '_blank');
-    }
-
-    function renderAdminCredentialsList() {
-      const listEl = document.getElementById('admin-credentials-list');
-      const countEl = document.getElementById('admin-pass-count');
-      countEl.textContent = `કુલ: ${toGujaratiNum(adminConfig.fullAccessPasswords.length)}`;
-
-      listEl.innerHTML = adminConfig.fullAccessPasswords.map((c, idx) => `
-        <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-200 flex items-center justify-between gap-2">
-          <div>
-            <div class="font-extrabold text-indigo-950 text-xs">${c.code} <span class="text-[10px] font-semibold text-slate-500">(${c.customer})</span></div>
-            <div class="text-[10px] font-bold text-emerald-700">👑 ફુલ વર્ઝન અનલોક પાસવર્ડ</div>
-          </div>
-          <div class="flex items-center gap-1.5">
-            ${adminConfig.fullAccessPasswords.length > 1 ? `<button onclick="deleteCredential(${idx})" class="px-2 py-1 bg-rose-100 text-rose-700 rounded-lg text-[10px] font-extrabold">✕</button>` : ''}
-          </div>
-        </div>
-      `).join('');
-    }
-
-    function deleteCredential(idx) {
-      adminConfig.fullAccessPasswords.splice(idx, 1);
-      saveAdminConfig();
-      renderAdminCredentialsList();
-      showToast('પાસવર્ડ દૂર કરવામાં આવ્યો.');
-    }
-
-    function adminResetDemoTimer() {
-      licenseState.isFullVersion = false;
-      licenseState.isExpired = false;
-      licenseState.activeCode = null;
-      const demoMins = EMBEDDED_CONFIG.demoDurationMinutes || 5;
-      licenseState.expiryTimestamp = Date.now() + demoMins * 60 * 1000;
-      saveLicenseState();
-      closeAdminPanel();
-      checkLicenseAndRenderGate();
-      showToast('🔄 ૫ મિનિટનો ફ્રી ડેમો ટાઈમર ફરીથી શરૂ કરવામાં આવ્યો!');
-    }
-
-    function adminExpireDemoNow() {
-      licenseState.isFullVersion = false;
-      licenseState.isExpired = true;
-      licenseState.expiryTimestamp = Date.now() - 1000;
-      saveLicenseState();
-      closeAdminPanel();
-      checkLicenseAndRenderGate();
-    }
-
-    function exportSingleCustomerHTML() {
-      const custNameRaw = (document.getElementById('cust-name-input').value || '').trim();
-      const custName = custNameRaw || 'Customer';
-      const passCode = (document.getElementById('cust-pass-input').value || '').trim().toUpperCase();
-      const exportMode = document.getElementById('cust-export-mode-select').value;
-      const sellerWa = (document.getElementById('admin-whatsapp-input').value || adminConfig.sellerWhatsApp).replace(/[^0-9]/g, '') || '919876543210';
-
-      if (!passCode || passCode.length < 3) {
-        showToast('⚠️ કૃપા કરીને ગ્રાહક માટે યુનિક પાસવર્ડ લખો.');
-        return;
-      }
-
-      const isPreUnlocked = exportMode === 'pre_unlocked';
-      const uniqueBuildId = `BUILD_${Date.now()}_${Math.floor(100 + Math.random() * 899)}`;
-
-      const customConfigObj = {
-        buildId: uniqueBuildId,
-        isSingleCustomerBuild: true,
-        assignedCustomerName: custNameRaw || 'ગ્રાહક',
-        preUnlocked: isPreUnlocked,
-        demoDurationMinutes: 5,
-        sellerWhatsApp: sellerWa,
-        adminPin: adminConfig.adminPin,
-        fullAccessPasswords: [
-          {
-            code: passCode,
-            customer: custNameRaw || 'ગ્રાહક'
-          }
-        ]
-      };
-
-      let fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-      const configRegex = /\/\* __EXPORT_CONFIG_START__ \*\/[\s\S]*?\/\* __EXPORT_CONFIG_END__ \*\//;
-      const replacementBlock = `/* __EXPORT_CONFIG_START__ */\n    const EMBEDDED_CONFIG = ${JSON.stringify(customConfigObj, null, 6)};\n    /* __EXPORT_CONFIG_END__ */`;
-
-      if (!configRegex.test(fullHtml)) {
-        showToast('⚠️ એક્સપોર્ટ કરવામાં તકનીકી ખામી આવી.');
-        return;
-      }
-
-      fullHtml = fullHtml.replace(configRegex, replacementBlock);
-
-      const safeCustPart = custName.replace(/[^a-zA-Z0-9_-]/g, '_') || passCode.replace(/[^A-Z0-9_-]/g, '_');
-      const fileName = `TET1_Gujarati_App_${safeCustPart}.html`;
-
-      const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = fileName;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-
-      addCustomerCredential();
-      showToast(`📥 ફાઈલ "${fileName}" ડાઉનલોડ થઈ ગઈ!`);
-    }
-
-    // =========================================================================
-    // 4. STUDY PROGRESS & STATE MANAGEMENT (ORIGINAL APP FUNCTIONALITY)
-    // =========================================================================
+    // ==========================================
+    // 1. STATE MANAGEMENT & LOCAL STORAGE
+    // ==========================================
     const STORAGE_KEY = 'tet1_gujarati_app_v1';
     let appState = {
       currentTab: 'learn',
@@ -956,14 +429,11 @@
       updateHeaderProgress();
     }
 
-    function toGujaratiNum(num) {
-      const gujDigits = ['૦', '૧', '૨', '૩', '૪', '૫', '૬', '૭', '૮', '૯'];
-      return String(num).replace(/\d/g, d => gujDigits[d]);
-    }
-
     function showToast(message) {
+      if (isAppLocked) return;
       const box = document.getElementById('toast-box');
       const msg = document.getElementById('toast-msg');
+      if (!box || !msg) return;
       msg.textContent = message;
       box.classList.remove('opacity-0', 'translate-y-2');
       box.classList.add('opacity-100', 'translate-y-0');
@@ -971,169 +441,49 @@
       window._toastTimer = setTimeout(() => {
         box.classList.remove('opacity-100', 'translate-y-0');
         box.classList.add('opacity-0', 'translate-y-2');
-      }, 2600);
+      }, 2400);
     }
 
     function updateHeaderProgress() {
+      if (isAppLocked) return;
       const total = CHAPTERS.length;
       const done = appState.completedChapters.length;
       const pct = Math.round((done / total) * 100);
-      document.getElementById('header-progress-text').textContent = `${toGujaratiNum(pct)}%`;
-      document.getElementById('completed-count-text').textContent = `${toGujaratiNum(done)}/${toGujaratiNum(total)} પ્રકરણ પૂર્ણ`;
-      document.getElementById('header-progress-bar').style.width = `${pct}%`;
+      const progText = document.getElementById('header-progress-text');
+      const countText = document.getElementById('completed-count-text');
+      const progBar = document.getElementById('header-progress-bar');
+      if (progText) progText.textContent = `${toGujaratiNum(pct)}%`;
+      if (countText) countText.textContent = `${toGujaratiNum(done)}/${toGujaratiNum(total)} પ્રકરણ પૂર્ણ`;
+      if (progBar) progBar.style.width = `${pct}%`;
     }
 
-    // =========================================================================
-    // 5. COMPLETE CURRICULUM DATA (ALL 9 CHAPTERS, 22 FLASHCARDS, 22 MCQs)
-    // =========================================================================
+    // ==========================================
+    // 2. COMPLETE CURRICULUM DATA
+    // ==========================================
     const CHAPTERS = [
-      {
-        id: 1,
-        num: '૧',
-        title: 'ધ્વનિશ્રેણી (સ્વર, વ્યંજન અને જોડાક્ષર)',
-        subtitle: '૧૩ સ્વર, ૩૪ વ્યંજન, ક્ષ-જ્ઞ-ત્ર-શ્ર વિગ્રહ',
-        tag: 'સૌથી પ્રિય મુદ્દો',
-        tagColor: 'bg-amber-100 text-amber-800',
-        marks: '૨-૩ ગુણ'
-      },
-      {
-        id: 2,
-        num: '૨',
-        title: 'શબ્દકોશનો કક્કાવારી ક્રમ',
-        subtitle: 'સ્વર-વ્યંજન ક્રમ, ક્ષ-જ્ઞ-ત્ર-શ્ર સ્થાન અને પ્રેક્ટિસ',
-        tag: 'દરેક પેપરમાં',
-        tagColor: 'bg-indigo-100 text-indigo-800',
-        marks: '૧-૨ ગુણ'
-      },
-      {
-        id: 3,
-        num: '૩',
-        title: 'પદના પ્રકારો: સંજ્ઞા, સર્વનામ, વિશેષણ, ક્રિયાપદ',
-        subtitle: 'પાંચ સંજ્ઞા, છ સર્વનામ, વિશેષણ અને ત્રણ કાળ',
-        tag: 'પાયાનું વ્યાકરણ',
-        tagColor: 'bg-emerald-100 text-emerald-800',
-        marks: '૩-૪ ગુણ'
-      },
-      {
-        id: 4,
-        num: '૪',
-        title: 'લિંગ, વચન, વિભક્તિ અને વિરામચિહ્નો',
-        subtitle: 'કેવો-કેવી-કેવું ચાવી, ૮ વિભક્તિ અને ૬ વિરામચિહ્નો',
-        tag: 'સરળ અને સ્કોરિંગ',
-        tagColor: 'bg-sky-100 text-sky-800',
-        marks: '૨-૩ ગુણ'
-      },
-      {
-        id: 5,
-        num: '૫',
-        title: 'જોડણીશુદ્ધિ (TET-1 ખાસ શબ્દો)',
-        subtitle: 'હ્રસ્વ-દીર્ઘ નિયમો અને વારંવાર પૂછાતા શબ્દો',
-        tag: 'ખાસ તૈયાર કરો',
-        tagColor: 'bg-rose-100 text-rose-800',
-        marks: '૨-૩ ગુણ'
-      },
-      {
-        id: 6,
-        num: '૬',
-        title: 'પ્રાથમિક કક્ષાની સંધિ અને સમાસ',
-        subtitle: 'સ્વર-વ્યંજન-વિસર્ગ સંધિ અને ૬ મુખ્ય સમાસ',
-        tag: 'ધો. ૫ થી ૮',
-        tagColor: 'bg-purple-100 text-purple-800',
-        marks: '૨-૩ ગુણ'
-      },
-      {
-        id: 7,
-        num: '૭',
-        title: 'શબ્દભંડોળ (શબ્દસમૂહ, રૂઢિપ્રયોગ, કહેવતો)',
-        subtitle: 'GCERT ધોરણ ૧ થી ૫ આધારિત સંગ્રહ',
-        tag: 'પાઠ્યપુસ્તક આધારિત',
-        tagColor: 'bg-amber-100 text-amber-800',
-        marks: '૩-૪ ગુણ'
-      },
-      {
-        id: 8,
-        num: '૮',
-        title: 'સમાનાર્થી અને વિરોધી શબ્દો',
-        subtitle: 'પ્રાથમિક પાઠ્યપુસ્તકના મહત્ત્વના શબ્દજોડકાં',
-        tag: 'યાદ રાખવા સરળ',
-        tagColor: 'bg-teal-100 text-teal-800',
-        marks: '૨-૩ ગુણ'
-      },
-      {
-        id: 9,
-        num: '૯',
-        title: 'ગુજરાતી ભાષા શિક્ષણશાસ્ત્ર (Pedagogy)',
-        subtitle: 'ભાષા કૌશલ્ય ક્રમ, શ્રુતલેખન, પ્રજ્ઞા, નવા પુસ્તક નામ',
-        tag: '૫ થી ૮ ગુણ!',
-        tagColor: 'bg-indigo-100 text-indigo-800',
-        marks: '૫-૮ ગુણ'
-      }
+      { id: 1, num: '૧', title: 'ધ્વનિશ્રેણી (સ્વર, વ્યંજન અને જોડાક્ષર)', subtitle: '૧૩ સ્વર, ૩૪ વ્યંજન, ક્ષ-જ્ઞ-ત્ર-શ્ર વિગ્રહ', tag: 'સૌથી પ્રિય મુદ્દો', tagColor: 'bg-amber-100 text-amber-800', marks: '૨-૩ ગુણ' },
+      { id: 2, num: '૨', title: 'શબ્દકોશનો કક્કાવારી ક્રમ', subtitle: 'સ્વર-વ્યંજન ક્રમ, ક્ષ-જ્ઞ-ત્ર-શ્ર સ્થાન અને પ્રેક્ટિસ', tag: 'દરેક પેપરમાં', tagColor: 'bg-indigo-100 text-indigo-800', marks: '૧-૨ ગુણ' },
+      { id: 3, num: '૩', title: 'પદના પ્રકારો: સંજ્ઞા, સર્વનામ, વિશેષણ, ક્રિયાપદ', subtitle: 'પાંચ સંજ્ઞા, છ સર્વનામ, વિશેષણ અને ત્રણ કાળ', tag: 'પાયાનું વ્યાકરણ', tagColor: 'bg-emerald-100 text-emerald-800', marks: '૩-૪ ગુણ' },
+      { id: 4, num: '૪', title: 'લિંગ, વચન, વિભક્તિ અને વિરામચિહ્નો', subtitle: 'કેવો-કેવી-કેવું ચાવી, ૮ વિભક્તિ અને ૬ વિરામચિહ્નો', tag: 'સરળ અને સ્કોરિંગ', tagColor: 'bg-sky-100 text-sky-800', marks: '૨-૩ ગુણ' },
+      { id: 5, num: '૫', title: 'જોડણીશુદ્ધિ (TET-1 ખાસ શબ્દો)', subtitle: 'હ્રસ્વ-દીર્ઘ નિયમો અને વારંવાર પૂછાતા શબ્દો', tag: 'ખાસ તૈયાર કરો', tagColor: 'bg-rose-100 text-rose-800', marks: '૨-૩ ગુણ' },
+      { id: 6, num: '૬', title: 'પ્રાથમિક કક્ષાની સંધિ અને સમાસ', subtitle: 'સ્વર-વ્યંજન-વિસર્ગ સંધિ અને ૬ મુખ્ય સમાસ', tag: 'ધો. ૫ થી ૮', tagColor: 'bg-purple-100 text-purple-800', marks: '૨-૩ ગુણ' },
+      { id: 7, num: '૭', title: 'શબ્દભંડોળ (શબ્દસમૂહ, રૂઢિપ્રયોગ, કહેવતો)', subtitle: 'GCERT ધોરણ ૧ થી ૫ આધારિત સંગ્રહ', tag: 'પાઠ્યપુસ્તક આધારિત', tagColor: 'bg-amber-100 text-amber-800', marks: '૩-૪ ગુણ' },
+      { id: 8, num: '૮', title: 'સમાનાર્થી અને વિરોધી શબ્દો', subtitle: 'પ્રાથમિક પાઠ્યપુસ્તકના મહત્ત્વના શબ્દજોડકાં', tag: 'યાદ રાખવા સરળ', tagColor: 'bg-teal-100 text-teal-800', marks: '૨-૩ ગુણ' },
+      { id: 9, num: '૯', title: 'ગુજરાતી ભાષા શિક્ષણશાસ્ત્ર (Pedagogy)', subtitle: 'ભાષા કૌશલ્ય ક્રમ, શ્રુતલેખન, પ્રજ્ઞા, નવા પુસ્તક નામ', tag: '૫ થી ૮ ગુણ!', tagColor: 'bg-indigo-100 text-indigo-800', marks: '૫-૮ ગુણ' }
     ];
 
     const CONJUNCTS_DATA = [
-      {
-        char: 'ક્ષ',
-        formula: 'ક્ + ષ્ + અ',
-        note: '‘ક્ષ’ એ ‘ક’ અને ‘ષ’ નો જોડાક્ષર છે. શબ્દકોશમાં ‘ક’ પછી તરત આવે છે.',
-        examples: [
-          { word: 'અક્ષર', split: 'અ + ક્ + ષ્ + અ + ર્' },
-          { word: 'પરીક્ષા', split: 'પ્ + અ + ર્ + ઈ + ક્ + ષ્ + આ' }
-        ]
-      },
-      {
-        char: 'જ્ઞ',
-        formula: 'જ્ + ઞ્ + અ',
-        note: '‘જ્ઞ’ એ ‘જ’ અને ‘ઞ’ નો જોડાક્ષર છે. શબ્દકોશમાં ‘જ’ પછી તરત આવે છે.',
-        examples: [
-          { word: 'જ્ઞાન', split: 'જ્ + ઞ્ + આ + ન્' },
-          { word: 'યજ્ઞ', split: 'ય્ + અ + જ્ + ઞ્ + અ' }
-        ]
-      },
-      {
-        char: 'ત્ર',
-        formula: 'ત્ + ર્ + અ',
-        note: '‘ત્ર’ એ ‘ત’ અને ‘ર’ નો જોડાક્ષર છે. શબ્દકોશમાં ‘ત’ પછી તરત આવે છે.',
-        examples: [
-          { word: 'પત્ર', split: 'પ્ + અ + ત્ + ર્ + અ' },
-          { word: 'મિત્ર', split: 'મ્ + ઇ + ત્ + ર્ + અ' }
-        ]
-      },
-      {
-        char: 'શ્ર',
-        formula: 'શ્ + ર્ + અ',
-        note: '‘શ્ર’ એ ‘શ’ અને ‘ર’ નો જોડાક્ષર છે. શબ્દકોશમાં ‘શ’ પછી તરત આવે છે.',
-        examples: [
-          { word: 'શ્રમ', split: 'શ્ + ર્ + અ + મ્' },
-          { word: 'આશ્રમ', split: 'આ + શ્ + ર્ + અ + મ્' }
-        ]
-      },
-      {
-        char: 'દ્ય / દ્વ / હ્મ',
-        formula: 'દ્+ય્ / દ્+વ્ / હ્+મ્',
-        note: 'વિશિષ્ટ જોડાક્ષરોમાં પહેલો વ્યંજન ખોડો અને બીજો વ્યંજન સ્વર સાથે જોડાય છે.',
-        examples: [
-          { word: 'વિદ્યા', split: 'વ્ + ઇ + દ્ + ય્ + આ' },
-          { word: 'બ્રહ્મા', split: 'બ્ + ર્ + અ + હ્ + મ્ + આ' }
-        ]
-      }
+      { char: 'ક્ષ', formula: 'ક્ + ષ્ + અ', note: '‘ક્ષ’ એ ‘ક’ અને ‘ષ’ નો જોડાક્ષર છે. શબ્દકોશમાં ‘ક’ પછી તરત આવે છે.', examples: [{ word: 'અક્ષર', split: 'અ + ક્ + ષ્ + અ + ર્' }, { word: 'પરીક્ષા', split: 'પ્ + અ + ર્ + ઈ + ક્ + ષ્ + આ' }] },
+      { char: 'જ્ઞ', formula: 'જ્ + ઞ્ + અ', note: '‘જ્ઞ’ એ ‘જ’ અને ‘ઞ’ નો જોડાક્ષર છે. શબ્દકોશમાં ‘જ’ પછી તરત આવે છે.', examples: [{ word: 'જ્ઞાન', split: 'જ્ + ઞ્ + આ + ન્' }, { word: 'યજ્ઞ', split: 'ય્ + અ + જ્ + ઞ્ + અ' }] },
+      { char: 'ત્ર', formula: 'ત્ + ર્ + અ', note: '‘ત્ર’ એ ‘ત’ અને ‘ર’ નો જોડાક્ષર છે. શબ્દકોશમાં ‘ત’ પછી તરત આવે છે.', examples: [{ word: 'પત્ર', split: 'પ્ + અ + ત્ + ર્ + અ' }, { word: 'મિત્ર', split: 'મ્ + ઇ + ત્ + ર્ + અ' }] },
+      { char: 'શ્ર', formula: 'શ્ + ર્ + અ', note: '‘શ્ર’ એ ‘શ’ અને ‘ર’ નો જોડાક્ષર છે. શબ્દકોશમાં ‘શ’ પછી તરત આવે છે.', examples: [{ word: 'શ્રમ', split: 'શ્ + ર્ + અ + મ્' }, { word: 'આશ્રમ', split: 'આ + શ્ + ર્ + અ + મ્' }] },
+      { char: 'દ્ય / દ્વ / હ્મ', formula: 'દ્+ય્ / દ્+વ્ / હ્+મ્', note: 'વિશિષ્ટ જોડાક્ષરોમાં પહેલો વ્યંજન ખોડો અને બીજો વ્યંજન સ્વર સાથે જોડાય છે.', examples: [{ word: 'વિદ્યા', split: 'વ્ + ઇ + દ્ + ય્ + આ' }, { word: 'બ્રહ્મા', split: 'બ્ + ર્ + અ + હ્ + મ્ + આ' }] }
     ];
 
     const DICT_ROUNDS = [
-      {
-        hint: '‘ક’ અને ‘ક્ષ’ નો નિયમ યાદ કરો: ક પછી તરત ક્ષ આવે, પછી ખ અને ગ!',
-        shuffled: ['ખજૂર', 'ક્ષમા', 'કમળ', 'ગણપતિ'],
-        correct: ['કમળ', 'ક્ષમા', 'ખજૂર', 'ગણપતિ']
-      },
-      {
-        hint: '‘જ’ પછી તરત ‘જ્ઞ’ આવે, અને ‘ત’ પછી તરત ‘ત્ર’ આવે!',
-        shuffled: ['ત્રિશૂળ', 'જ્ઞાન', 'તલવાર', 'જગત'],
-        correct: ['જગત', 'જ્ઞાન', 'તલવાર', 'ત્રિશૂળ']
-      },
-      {
-        hint: 'સાદા સ્વર પછી અનુસ્વારવાળો સ્વર આવે (અ → અં → આ → આં)',
-        shuffled: ['આંબો', 'અંગૂઠો', 'આકાશ', 'અમર'],
-        correct: ['અમર', 'અંગૂઠો', 'આકાશ', 'આંબો']
-      }
+      { hint: '‘ક’ અને ‘ક્ષ’ નો નિયમ યાદ કરો: ક પછી તરત ક્ષ આવે, પછી ખ અને ગ!', shuffled: ['ખજૂર', 'ક્ષમા', 'કમળ', 'ગણપતિ'], correct: ['કમળ', 'ક્ષમા', 'ખજૂર', 'ગણપતિ'] },
+      { hint: '‘જ’ પછી તરત ‘જ્ઞ’ આવે, અને ‘ત’ પછી તરત ‘ત્ર’ આવે!', shuffled: ['ત્રિશૂળ', 'જ્ઞાન', 'તલવાર', 'જગત'], correct: ['જગત', 'જ્ઞાન', 'તલવાર', 'ત્રિશૂળ'] },
+      { hint: 'સાદા સ્વર પછી અનુસ્વારવાળો સ્વર આવે (અ → અં → આ → આં)', shuffled: ['આંબો', 'અંગૂઠો', 'આકાશ', 'અમર'], correct: ['અમર', 'અંગૂઠો', 'આકાશ', 'આંબો'] }
     ];
 
     const SPELLING_WORDS = [
@@ -1185,20 +535,13 @@
     ];
 
     const ANTONYMS_DATA = [
-      { a: 'આસ્તિક', b: 'નાસ્તિક' },
-      { a: 'ઉદય', b: 'અસ્ત' },
-      { a: 'સંતોષ', b: 'અસંતોષ' },
-      { a: 'સ્વદેશ', b: 'પરદેશ' },
-      { a: 'ઉપકાર', b: 'અપકાર' },
-      { a: 'આયાત', b: 'નિકાસ' },
-      { a: 'સજીવ', b: 'નિર્જીવ' },
-      { a: 'સક્રિય', b: 'નિષ્ક્રિય' },
-      { a: 'જ્ઞાન', b: 'અજ્ઞાન' },
-      { a: 'પ્રાચીન', b: 'અર્વાચીન' },
-      { a: 'મૂક', b: 'વાચાળ' },
-      { a: 'અનુકૂળ', b: 'પ્રતિકૂળ' },
-      { a: 'સ્મરણ', b: 'વિસ્મરણ' },
-      { a: 'સદુપયોગ', b: 'દુરુપયોગ' }
+      { a: 'આસ્તિક', b: 'નાસ્તિક' }, { a: 'ઉદય', b: 'અસ્ત' },
+      { a: 'સંતોષ', b: 'અસંતોષ' }, { a: 'સ્વદેશ', b: 'પરદેશ' },
+      { a: 'ઉપકાર', b: 'અપકાર' }, { a: 'આયાત', b: 'નિકાસ' },
+      { a: 'સજીવ', b: 'નિર્જીવ' }, { a: 'સક્રિય', b: 'નિષ્ક્રિય' },
+      { a: 'જ્ઞાન', b: 'અજ્ઞાન' }, { a: 'પ્રાચીન', b: 'અર્વાચીન' },
+      { a: 'મૂક', b: 'વાચાળ' }, { a: 'અનુકૂળ', b: 'પ્રતિકૂળ' },
+      { a: 'સ્મરણ', b: 'વિસ્મરણ' }, { a: 'સદુપયોગ', b: 'દુરુપયોગ' }
     ];
 
     const FLASHCARDS = [
@@ -1227,159 +570,35 @@
     ];
 
     const QUIZ_QUESTIONS = [
-      {
-        q: '‘ક્ષ’ જોડાક્ષર કયા ધ્વનિઓના જોડાણથી બનેલો છે?',
-        options: ['ક્ + ષ્ + અ', 'ક્ + શ્ + અ', 'ખ્ + ષ્ + અ', 'ક્ + સ્ + અ'],
-        ans: 0,
-        exp: '‘ક્ષ’ એ ‘ક્’ અને ‘ષ્’ વ્યંજનો તથા ‘અ’ સ્વરના જોડાણથી બને છે. તેથી જ શબ્દકોશમાં તે ‘ક’ પછી તરત આવે છે.'
-      },
-      {
-        q: '‘પરીક્ષા’ શબ્દની સાચી ધ્વનિશ્રેણી કઈ છે?',
-        options: [
-          'પ્ + અ + ર્ + ઇ + ક્ + ષ્ + આ',
-          'પ્ + અ + ર્ + ઈ + ક્ + ષ્ + આ',
-          'પ્ + અ + ર્ + ઈ + ક્ + શ્ + આ',
-          'પ્ + અ + ર્ + ઈ + ક્ + ષ્ + અ'
-        ],
-        ans: 1,
-        exp: '‘પરીક્ષા’માં ‘રી’ દીર્ઘ (ઈ) છે અને ‘ક્ષા’ = ક્ + ષ્ + આ થાય છે.'
-      },
-      {
-        q: 'શબ્દકોશના કક્કાવારી ક્રમ મુજબ નીચેનામાંથી કયો વિકલ્પ સાચો છે?',
-        options: [
-          'કમળ, ખજૂર, ક્ષમા, ગણપતિ',
-          'ક્ષમા, કમળ, ખજૂર, ગણપતિ',
-          'કમળ, ક્ષમા, ખજૂર, ગણપતિ',
-          'કમળ, ખજૂર, ગણપતિ, ક્ષમા'
-        ],
-        ans: 2,
-        exp: 'ગુજરાતી શબ્દકોશમાં ‘ક્ષ’ એ ‘ક’ અને ‘ષ’ નો જોડાક્ષર હોવાથી ‘ક’ પછી તરત અને ‘ખ’ પહેલાં આવે છે.'
-      },
-      {
-        q: 'શબ્દકોશના ક્રમ મુજબ ‘જ’ પછી તરત કયો વર્ણ આવે છે?',
-        options: ['ઝ', 'જ્ઞ', 'ટ', 'ત્ર'],
-        ans: 1,
-        exp: '‘જ્ઞ’ એ જ્ + ઞ્ + અ થી બનતો હોવાથી શબ્દકોશમાં ‘જ’ પછી તરત ‘જ્ઞ’ અને ત્યારબાદ ‘ઝ’ આવે છે.'
-      },
-      {
-        q: '‘સૈન્ય, ટોળું, ઝૂમખું, ધણ’ — આ કયા પ્રકારની સંજ્ઞા દર્શાવે છે?',
-        options: ['જાતિવાચક સંજ્ઞા', 'દ્રવ્યવાચક સંજ્ઞા', 'સમૂહવાચક સંજ્ઞા', 'ભાવવાચક સંજ્ઞા'],
-        ans: 2,
-        exp: 'જે શબ્દો આખા સમૂહનો બોધ કરાવે તેને સમૂહવાચક સંજ્ઞા કહેવાય છે.'
-      },
-      {
-        q: '‘મીઠાશ, બચપણ, ગરીબી, પ્રેમ’ — આ કઈ સંજ્ઞાના ઉદાહરણ છે?',
-        options: ['ભાવવાચક સંજ્ઞા', 'વ્યક્તિવાચક સંજ્ઞા', 'દ્રવ્યવાચક સંજ્ઞા', 'જાતિવાચક સંજ્ઞા'],
-        ans: 0,
-        exp: 'જે ગુણ, ભાવ કે અવસ્થાને સ્પર્શી ન શકાય પરંતુ માત્ર અનુભવી શકાય તેને ભાવવાચક સંજ્ઞા કહે છે.'
-      },
-      {
-        q: '‘જે મહેનત કરશે તે પાસ થશે.’ — વાક્યમાં ‘જે - તે’ કયું સર્વનામ છે?',
-        options: ['દર્શક સર્વનામ', 'અનિશ્ચિત સર્વનામ', 'સાપેક્ષ સર્વનામ', 'સ્વવાચક સર્વનામ'],
-        ans: 2,
-        exp: 'એકબીજાની અપેક્ષા રાખીને જોડીમાં વપરાતા સર્વનામ (જે-તે, જેવું-તેવું) સાપેક્ષ સર્વનામ કહેવાય.'
-      },
-      {
-        q: '‘બાળક લાડુ ખાય છે.’ — આ વાક્યમાં ‘ખાય છે’ કેવું ક્રિયાપદ છે?',
-        options: ['અકર્મક ક્રિયાપદ', 'સકર્મક ક્રિયાપદ', 'સહાયકારક ક્રિયાપદ', 'દ્વિકર્મક ક્રિયાપદ'],
-        ans: 1,
-        exp: 'ક્રિયાપદને ‘શું’ પૂછવાથી જવાબ મળે (‘શું ખાય છે? → લાડુ’), તેથી તે સકર્મક ક્રિયાપદ છે.'
-      },
-      {
-        q: '‘ઝાડ પરથી પાંદડું પડ્યું.’ — રેખાંકિત ‘પરથી’ કઈ વિભક્તિ દર્શાવે છે?',
-        options: ['કરણ વિભક્તિ', 'સંપ્રદાન વિભક્તિ', 'અપાદાન વિભક્તિ', 'અધિકરણ વિભક્તિ'],
-        ans: 2,
-        exp: 'જ્યારે કોઈ વસ્તુથી છૂટા પડવાનો ભાવ હોય (‘થી, માંથી, પરથી’) ત્યારે અપાદાન (પાંચમી) વિભક્તિ બને છે.'
-      },
-      {
-        q: 'નીચેનામાંથી કયો શબ્દ નપુંસકલિંગ છે?',
-        options: ['નદી', 'ઘોડો', 'પુસ્તક', 'શાળા'],
-        ans: 2,
-        exp: '‘કેવું’ પ્રશ્ન પૂછતાં નપુંસકલિંગ મળે: કેવું પુસ્તક? (જ્યારે કેવી નદી/શાળા = સ્ત્રીલિંગ, કેવો ઘોડો = પુલ્લિંગ).'
-      },
-      {
-        q: 'નીચેનામાંથી કઈ જોડણી સાચી છે?',
-        options: ['કવિયત્રી', 'કવયિત્રી', 'કવયત્રી', 'કવિયિત્રી'],
-        ans: 1,
-        exp: '‘ય’ પહેલાં ‘ઇ’ હ્રસ્વ (યિ) અને ‘ત્રી’ દીર્ઘ હોવાથી ‘કવયિત્રી’ સાચી જોડણી છે.'
-      },
-      {
-        q: 'નીચેનામાંથી કઈ જોડણી સાચી છે?',
-        options: ['આશિર્વાદ', 'આશીર્વાદ', 'આર્શીવાદ', 'આશીરવાદ'],
-        ans: 1,
-        exp: 'રેફ (ર્) પહેલાંનો સ્વર દીર્ઘ (‘શી’) લખાય છે અને રેફ ‘વા’ પર આવે છે: આશીર્વાદ.'
-      },
-      {
-        q: '‘સમાજ + ઇક’ જોડાતા કયો સાચો શબ્દ બને?',
-        options: ['સમાજિક', 'સામાજીક', 'સામાજિક', 'સમાજીક'],
-        ans: 2,
-        exp: '‘ઇક’ પ્રત્યય લાગતાં મૂળ શબ્દનો પ્રથમ સ્વર વૃદ્ધિ પામે (‘સ’ નો ‘સા’) અને ‘જિ’ હ્રસ્વ રહે: સામાજિક.'
-      },
-      {
-        q: '‘પ્રતિ + એક’ ની સાચી સંધિ કઈ છે?',
-        options: ['પ્રતિએક', 'પ્રત્યેક', 'પ્રતૈક', 'પ્રત્યક'],
-        ans: 1,
-        exp: 'યણ્ સંધિ મુજબ ઇ + એ = યે થવાથી ‘પ્રત્યેક’ બને છે.'
-      },
-      {
-        q: '‘નવરાત્રિ’ શબ્દ કયો સમાસ છે?',
-        options: ['દ્વંદ્વ સમાસ', 'તત્પુરુષ સમાસ', 'દ્વિગુ સમાસ', 'બહુવ્રીહિ સમાસ'],
-        ans: 2,
-        exp: '‘નવ રાત્રિઓનો સમૂહ’ — પહેલું પદ સંખ્યાવાચક વિશેષણ અને સમગ્ર પદ સમૂહ દર્શાવે તો દ્વિગુ સમાસ થાય.'
-      },
-      {
-        q: '‘ગજાનન’ શબ્દ કયો સમાસ છે?',
-        options: ['કર્મધારય સમાસ', 'બહુવ્રીહિ સમાસ', 'દ્વિગુ સમાસ', 'મધ્યમપદલોપી સમાસ'],
-        ans: 1,
-        exp: '‘ગજ જેવું મુખ છે જેનું તે (ગણેશ)’ — અન્ય પદના વિશેષણ તરીકે વપરાતું હોવાથી બહુવ્રીહિ સમાસ છે.'
-      },
-      {
-        q: 'શબ્દસમૂહ માટે એક શબ્દ આપો: ‘ગાયોનું ટોળું’',
-        options: ['તબેલો', 'ધણ', 'વણઝાર', 'કાફલો'],
-        ans: 1,
-        exp: 'ગાયોના ટોળાને ‘ધણ’ કહેવાય છે, જ્યારે ઘોડા બાંધવાની જગ્યાને ‘તબેલો’ કહેવાય.'
-      },
-      {
-        q: '‘આંખ વળવી’ રૂઢિપ્રયોગનો સાચો અર્થ શું થાય?',
-        options: ['ગુસ્સે થવું', 'ઊંઘ આવવી', 'આંખ દુખવી', 'નજર ફેરવી લેવી'],
-        ans: 1,
-        exp: '‘આંખ વળવી’ રૂઢિપ્રયોગનો અર્થ ‘ઊંઘ આવવી’ થાય છે.'
-      },
-      {
-        q: 'નીચેનામાંથી કયો શબ્દ ‘પૃથ્વી’ નો સમાનાર્થી નથી?',
-        options: ['ધરા', 'વસુંધરા', 'અવનિ', 'વારિ'],
-        ans: 3,
-        exp: '‘વારિ’ એ પાણીનો સમાનાર્થી શબ્દ છે, જ્યારે ધરા, વસુંધરા અને અવનિ પૃથ્વીના સમાનાર્થી છે.'
-      },
-      {
-        q: 'ભાષા કૌશલ્યોના વિકાસનો સાચો ક્રમ કયો છે?',
-        options: [
-          'કથન → શ્રવણ → વાંચન → લેખન',
-          'શ્રવણ → કથન → વાંચન → લેખન',
-          'વાંચન → લેખન → શ્રવણ → કથન',
-          'શ્રવણ → વાંચન → કથન → લેખન'
-        ],
-        ans: 1,
-        exp: 'બાળક સૌપ્રથમ સાંભળે (શ્રવણ), પછી બોલે (કથન), ત્યારબાદ વાંચે (વાંચન) અને અંતે લખે (લેખન).'
-      },
-      {
-        q: 'પ્રાથમિક શાળાના બાળકોની જોડણીશુદ્ધિ અને શ્રવણશક્તિ સુધારવા કઈ પ્રવૃત્તિ સૌથી ઉત્તમ છે?',
-        options: ['મુક્ત લેખન', 'શ્રુતલેખન', 'નિબંધ લેખન', 'મૌન વાંચન'],
-        ans: 1,
-        exp: 'શ્રુતલેખન (Dictation) દ્વારા બાળક ધ્યાનથી સાંભળીને સાચી જોડણી લખતાં શીખે છે.'
-      },
-      {
-        q: 'GCERT ના નવા અભ્યાસક્રમ મુજબ ધોરણ ૪ ના ગુજરાતી પાઠ્યપુસ્તકનું નામ શું છે?',
-        options: ['કલરવ', 'કલશોર', 'કુહૂ', 'કેકારવ'],
-        ans: 2,
-        exp: 'ધોરણ ૧-૨: કલરવ, ધોરણ ૩: કલશોર, ધોરણ ૪: કુહૂ અને ધોરણ ૫: કેકારવ.'
-      }
+      { q: '‘ક્ષ’ જોડાક્ષર કયા ધ્વનિઓના જોડાણથી બનેલો છે?', options: ['ક્ + ષ્ + અ', 'ક્ + શ્ + અ', 'ખ્ + ષ્ + અ', 'ક્ + સ્ + અ'], ans: 0, exp: '‘ક્ષ’ એ ‘ક્’ અને ‘ષ્’ વ્યંજનો તથા ‘અ’ સ્વરના જોડાણથી બને છે. તેથી જ શબ્દકોશમાં તે ‘ક’ પછી તરત આવે છે.' },
+      { q: '‘પરીક્ષા’ શબ્દની સાચી ધ્વનિશ્રેણી કઈ છે?', options: ['પ્ + અ + ર્ + ઇ + ક્ + ષ્ + આ', 'પ્ + અ + ર્ + ઈ + ક્ + ષ્ + આ', 'પ્ + અ + ર્ + ઈ + ક્ + શ્ + આ', 'પ્ + અ + ર્ + ઈ + ક્ + ષ્ + અ'], ans: 1, exp: '‘પરીક્ષા’માં ‘રી’ દીર્ઘ (ઈ) છે અને ‘ક્ષા’ = ક્ + ષ્ + આ થાય છે.' },
+      { q: 'શબ્દકોશના કક્કાવારી ક્રમ મુજબ નીચેનામાંથી કયો વિકલ્પ સાચો છે?', options: ['કમળ, ખજૂર, ક્ષમા, ગણપતિ', 'ક્ષમા, કમળ, ખજૂર, ગણપતિ', 'કમળ, ક્ષમા, ખજૂર, ગણપતિ', 'કમળ, ખજૂર, ગણપતિ, ક્ષમા'], ans: 2, exp: 'ગુજરાતી શબ્દકોશમાં ‘ક્ષ’ એ ‘ક’ અને ‘ષ’ નો જોડાક્ષર હોવાથી ‘ક’ પછી તરત અને ‘ખ’ પહેલાં આવે છે.' },
+      { q: 'શબ્દકોશના ક્રમ મુજબ ‘જ’ પછી તરત કયો વર્ણ આવે છે?', options: ['ઝ', 'જ્ઞ', 'ટ', 'ત્ર'], ans: 1, exp: '‘જ્ઞ’ એ જ્ + ઞ્ + અ થી બનતો હોવાથી શબ્દકોશમાં ‘જ’ પછી તરત ‘જ્ઞ’ અને ત્યારબાદ ‘ઝ’ આવે છે.' },
+      { q: '‘સૈન્ય, ટોળું, ઝૂમખું, ધણ’ — આ કયા પ્રકારની સંજ્ઞા દર્શાવે છે?', options: ['જાતિવાચક સંજ્ઞા', 'દ્રવ્યવાચક સંજ્ઞા', 'સમૂહવાચક સંજ્ઞા', 'ભાવવાચક સંજ્ઞા'], ans: 2, exp: 'જે શબ્દો આખા સમૂહનો બોધ કરાવે તેને સમૂહવાચક સંજ્ઞા કહેવાય છે.' },
+      { q: '‘મીઠાશ, બચપણ, ગરીબી, પ્રેમ’ — આ કઈ સંજ્ઞાના ઉદાહરણ છે?', options: ['ભાવવાચક સંજ્ઞા', 'વ્યક્તિવાચક સંજ્ઞા', 'દ્રવ્યવાચક સંજ્ઞા', 'જાતિવાચક સંજ્ઞા'], ans: 0, exp: 'જે ગુણ, ભાવ કે અવસ્થાને સ્પર્શી ન શકાય પરંતુ માત્ર અનુભવી શકાય તેને ભાવવાચક સંજ્ઞા કહે છે.' },
+      { q: '‘જે મહેનત કરશે તે પાસ થશે.’ — વાક્યમાં ‘જે - તે’ કયું સર્વનામ છે?', options: ['દર્શક સર્વનામ', 'અનિશ્ચિત સર્વનામ', 'સાપેક્ષ સર્વનામ', 'સ્વવાચક સર્વનામ'], ans: 2, exp: 'એકબીજાની અપેક્ષા રાખીને જોડીમાં વપરાતા સર્વનામ (જે-તે, જેવું-તેવું) સાપેક્ષ સર્વનામ કહેવાય.' },
+      { q: '‘બાળક લાડુ ખાય છે.’ — આ વાક્યમાં ‘ખાય છે’ કેવું ક્રિયાપદ છે?', options: ['અકર્મક ક્રિયાપદ', 'સકર્મક ક્રિયાપદ', 'સહાયકારક ક્રિયાપદ', 'દ્વિકર્મક ક્રિયાપદ'], ans: 1, exp: 'ક્રિયાપદને ‘શું’ પૂછવાથી જવાબ મળે (‘શું ખાય છે? → લાડુ’), તેથી તે સકર્મક ક્રિયાપદ છે.' },
+      { q: '‘ઝાડ પરથી પાંદડું પડ્યું.’ — રેખાંકિત ‘પરથી’ કઈ વિભક્તિ દર્શાવે છે?', options: ['કરણ વિભક્તિ', 'સંપ્રદાન વિભક્તિ', 'અપાદાન વિભક્તિ', 'અધિકરણ વિભક્તિ'], ans: 2, exp: 'જ્યારે કોઈ વસ્તુથી છૂટા પડવાનો ભાવ હોય (‘થી, માંથી, પરથી’) ત્યારે અપાદાન (પાંચમી) વિભક્તિ બને છે.' },
+      { q: 'નીચેનામાંથી કયો શબ્દ નપુંસકલિંગ છે?', options: ['નદી', 'ઘોડો', 'પુસ્તક', 'શાળા'], ans: 2, exp: '‘કેવું’ પ્રશ્ન પૂછતાં નપુંસકલિંગ મળે: કેવું પુસ્તક? (જ્યારે કેવી નદી/શાળા = સ્ત્રીલિંગ, કેવો ઘોડો = પુલ્લિંગ).' },
+      { q: 'નીચેનામાંથી કઈ જોડણી સાચી છે?', options: ['કવિયત્રી', 'કવયિત્રી', 'કવયત્રી', 'કવિયિત્રી'], ans: 1, exp: '‘ય’ પહેલાં ‘ઇ’ હ્રસ્વ (યિ) અને ‘ત્રી’ દીર્ઘ હોવાથી ‘કવયિત્રી’ સાચી જોડણી છે.' },
+      { q: 'નીચેનામાંથી કઈ જોડણી સાચી છે?', options: ['આશિર્વાદ', 'આશીર્વાદ', 'આર્શીવાદ', 'આશીરવાદ'], ans: 1, exp: 'રેફ (ર્) પહેલાંનો સ્વર દીર્ઘ (‘શી’) લખાય છે અને રેફ ‘વા’ પર આવે છે: આશીર્વાદ.' },
+      { q: '‘સમાજ + ઇક’ જોડાતા કયો સાચો શબ્દ બને?', options: ['સમાજિક', 'સામાજીક', 'સામાજિક', 'સમાજીક'], ans: 2, exp: '‘ઇક’ પ્રત્યય લાગતાં મૂળ શબ્દનો પ્રથમ સ્વર વૃદ્ધિ પામે (‘સ’ નો ‘સા’) અને ‘જિ’ હ્રસ્વ રહે: સામાજિક.' },
+      { q: '‘પ્રતિ + એક’ ની સાચી સંધિ કઈ છે?', options: ['પ્રતિએક', 'પ્રત્યેક', 'પ્રતૈક', 'પ્રત્યક'], ans: 1, exp: 'યણ્ સંધિ મુજબ ઇ + એ = યે થવાથી ‘પ્રત્યેક’ બને છે.' },
+      { q: '‘નવરાત્રિ’ શબ્દ કયો સમાસ છે?', options: ['દ્વંદ્વ સમાસ', 'તત્પુરુષ સમાસ', 'દ્વિગુ સમાસ', 'બહુવ્રીહિ સમાસ'], ans: 2, exp: '‘નવ રાત્રિઓનો સમૂહ’ — પહેલું પદ સંખ્યાવાચક વિશેષણ અને સમગ્ર પદ સમૂહ દર્શાવે તો દ્વિગુ સમાસ થાય.' },
+      { q: '‘ગજાનન’ શબ્દ કયો સમાસ છે?', options: ['કર્મધારય સમાસ', 'બહુવ્રીહિ સમાસ', 'દ્વિગુ સમાસ', 'મધ્યમપદલોપી સમાસ'], ans: 1, exp: '‘ગજ જેવું મુખ છે જેનું તે (ગણેશ)’ — અન્ય પદના વિશેષણ તરીકે વપરાતું હોવાથી બહુવ્રીહિ સમાસ છે.' },
+      { q: 'શબ્દસમૂહ માટે એક શબ્દ આપો: ‘ગાયોનું ટોળું’', options: ['તબેલો', 'ધણ', 'વણઝાર', 'કાફલો'], ans: 1, exp: 'ગાયોના ટોળાને ‘ધણ’ કહેવાય છે, જ્યારે ઘોડા બાંધવાની જગ્યાને ‘તબેલો’ કહેવાય.' },
+      { q: '‘આંખ વળવી’ રૂઢિપ્રયોગનો સાચો અર્થ શું થાય?', options: ['ગુસ્સે થવું', 'ઊંઘ આવવી', 'આંખ દુખવી', 'નજર ફેરવી લેવી'], ans: 1, exp: '‘આંખ વળવી’ રૂઢિપ્રયોગનો અર્થ ‘ઊંઘ આવવી’ થાય છે.' },
+      { q: 'નીચેનામાંથી કયો શબ્દ ‘પૃથ્વી’ નો સમાનાર્થી નથી?', options: ['ધરા', 'વસુંધરા', 'અવનિ', 'વારિ'], ans: 3, exp: '‘વારિ’ એ પાણીનો સમાનાર્થી શબ્દ છે, જ્યારે ધરા, વસુંધરા અને અવનિ પૃથ્વીના સમાનાર્થી છે.' },
+      { q: 'ભાષા કૌશલ્યોના વિકાસનો સાચો ક્રમ કયો છે?', options: ['કથન → શ્રવણ → વાંચન → લેખન', 'શ્રવણ → કથન → વાંચન → લેખન', 'વાંચન → લેખન → શ્રવણ → કથન', 'શ્રવણ → વાંચન → કથન → લેખન'], ans: 1, exp: 'બાળક સૌપ્રથમ સાંભળે (શ્રવણ), પછી બોલે (કથન), ત્યારબાદ વાંચે (વાંચન) અને અંતે લખે (લેખન).' },
+      { q: 'પ્રાથમિક શાળાના બાળકોની જોડણીશુદ્ધિ અને શ્રવણશક્તિ સુધારવા કઈ પ્રવૃત્તિ સૌથી ઉત્તમ છે?', options: ['મુક્ત લેખન', 'શ્રુતલેખન', 'નિબંધ લેખન', 'મૌન વાંચન'], ans: 1, exp: 'શ્રુતલેખન (Dictation) દ્વારા બાળક ધ્યાનથી સાંભળીને સાચી જોડણી લખતાં શીખે છે.' },
+      { q: 'GCERT ના નવા અભ્યાસક્રમ મુજબ ધોરણ ૪ ના ગુજરાતી પાઠ્યપુસ્તકનું નામ શું છે?', options: ['કલરવ', 'કલશોર', 'કુહૂ', 'કેકારવ'], ans: 2, exp: 'ધોરણ ૧-૨: કલરવ, ધોરણ ૩: કલશોર, ધોરણ ૪: કુહૂ અને ધોરણ ૫: કેકારવ.' }
     ];
 
-    // =========================================================================
-    // 6. NAVIGATION & RENDER ROUTER
-    // =========================================================================
+    // ==========================================
+    // 3. NAVIGATION & RENDER ROUTER
+    // ==========================================
     function switchTab(tab) {
+      if (isAppLocked) return;
       appState.currentTab = tab;
       if (tab !== 'learn') {
         appState.selectedChapterId = null;
@@ -1398,7 +617,9 @@
     }
 
     function renderApp() {
+      if (isAppLocked) return;
       const main = document.getElementById('app-main');
+      if (!main) return;
       if (appState.currentTab === 'learn') {
         main.innerHTML = appState.selectedChapterId
           ? renderChapterDetail(appState.selectedChapterId)
@@ -1412,9 +633,9 @@
       }
     }
 
-    // =========================================================================
-    // 7. TAB 1: 'અભ્યાસ' (LEARN VIEW & 9 CHAPTERS)
-    // =========================================================================
+    // ==========================================
+    // 4. TAB 1: 'અભ્યાસ' (LEARN VIEW & 9 CHAPTERS)
+    // ==========================================
     function renderLearnHome() {
       const doneCount = appState.completedChapters.length;
       const cardsHtml = CHAPTERS.map(ch => {
@@ -1477,12 +698,14 @@
     }
 
     function openChapter(id) {
+      if (isAppLocked) return;
       appState.selectedChapterId = id;
       renderApp();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function toggleChapterComplete(id) {
+      if (isAppLocked) return;
       const idx = appState.completedChapters.indexOf(id);
       if (idx === -1) {
         appState.completedChapters.push(id);
@@ -1602,10 +825,7 @@
       `;
     }
 
-    function selectConjunct(idx) {
-      appState.ch1SelectedConjunct = idx;
-      renderApp();
-    }
+    function selectConjunct(idx) { appState.ch1SelectedConjunct = idx; renderApp(); }
 
     function renderChapter2Content() {
       const round = DICT_ROUNDS[appState.ch2RoundIndex];
@@ -1680,15 +900,8 @@
         renderApp();
       }
     }
-    function resetDictSorter() {
-      appState.ch2UserOrder = [];
-      renderApp();
-    }
-    function nextDictRound() {
-      appState.ch2RoundIndex = (appState.ch2RoundIndex + 1) % DICT_ROUNDS.length;
-      appState.ch2UserOrder = [];
-      renderApp();
-    }
+    function resetDictSorter() { appState.ch2UserOrder = []; renderApp(); }
+    function nextDictRound() { appState.ch2RoundIndex = (appState.ch2RoundIndex + 1) % DICT_ROUNDS.length; appState.ch2UserOrder = []; renderApp(); }
 
     function renderChapter3Content() {
       const sub = appState.ch3SubTab;
@@ -1989,12 +1202,9 @@
       let listHtml = '';
       if (sub === 'shabdasamuh') {
         const items = [
-          { q: 'ઘોડા બાંધવાની જગ્યા', a: 'તબેલો' },
-          { q: 'ગાયોનું ટોળું', a: 'ધણ' },
-          { q: 'પક્ષીઓનો મધુર અવાજ', a: 'કલરવ' },
-          { q: 'જાણવાની ઈચ્છાવાળું', a: 'જિજ્ઞાસુ' },
-          { q: 'પારકાનું ભલું કરનાર', a: 'પરોપકારી' },
-          { q: 'દરરોજ પ્રકાશતું', a: 'દૈનિક' },
+          { q: 'ઘોડા બાંધવાની જગ્યા', a: 'તબેલો' }, { q: 'ગાયોનું ટોળું', a: 'ધણ' },
+          { q: 'પક્ષીઓનો મધુર અવાજ', a: 'કલરવ' }, { q: 'જાણવાની ઈચ્છાવાળું', a: 'જિજ્ઞાસુ' },
+          { q: 'પારકાનું ભલું કરનાર', a: 'પરોપકારી' }, { q: 'દરરોજ પ્રકાશતું', a: 'દૈનિક' },
           { q: 'ગામનો વહીવટ કરનાર', a: 'મુખી / સરપંચ' }
         ];
         listHtml = items.map(i => `
@@ -2005,12 +1215,9 @@
         `).join('');
       } else if (sub === 'rudhiprayog') {
         const items = [
-          { q: 'આંખ વળવી', a: 'ઊંઘ આવવી' },
-          { q: 'કાન સરવા કરવા', a: 'ધ્યાનથી સાંભળવું' },
-          { q: 'પગભર થવું', a: 'આત્મનિર્ભર બનવું' },
-          { q: 'દિલ દઈને કામ કરવું', a: 'ખૂબ મહેનતથી કામ કરવું' },
-          { q: 'છાતી ગજગજ ફૂલવી', a: 'ખૂબ આનંદ કે ગર્વ થવો' },
-          { q: 'હાથ હેઠા પડવા', a: 'હિંમત હારી જવી' }
+          { q: 'આંખ વળવી', a: 'ઊંઘ આવવી' }, { q: 'કાન સરવા કરવા', a: 'ધ્યાનથી સાંભળવું' },
+          { q: 'પગભર થવું', a: 'આત્મનિર્ભર બનવું' }, { q: 'દિલ દઈને કામ કરવું', a: 'ખૂબ મહેનતથી કામ કરવું' },
+          { q: 'છાતી ગજગજ ફૂલવી', a: 'ખૂબ આનંદ કે ગર્વ થવો' }, { q: 'હાથ હેઠા પડવા', a: 'હિંમત હારી જવી' }
         ];
         listHtml = items.map(i => `
           <div class="bg-white p-3 rounded-xl border border-slate-200 space-y-1 text-xs">
@@ -2093,10 +1300,7 @@
         </div>
       `;
     }
-    function toggleCh8Reveal(key) {
-      appState.ch8Revealed[key] = !appState.ch8Revealed[key];
-      renderApp();
-    }
+    function toggleCh8Reveal(key) { appState.ch8Revealed[key] = !appState.ch8Revealed[key]; renderApp(); }
     function revealAllCh8() {
       SYNONYMS_DATA.forEach((_, i) => appState.ch8Revealed[`syn_${i}`] = true);
       ANTONYMS_DATA.forEach((_, i) => appState.ch8Revealed[`ant_${i}`] = true);
@@ -2171,9 +1375,9 @@
       `;
     }
 
-    // =========================================================================
-    // 8. TAB 2: 'ફ્લેશકાર્ડ' (INTERACTIVE FLASHCARDS)
-    // =========================================================================
+    // ==========================================
+    // 5. TAB 2: 'ફ્લેશકાર્ડ'
+    // ==========================================
     function renderFlashcardsView() {
       const categories = [
         { id: 'all', label: 'બધા (૨૨)' },
@@ -2185,10 +1389,7 @@
         { id: 'pedagogy', label: 'શિક્ષણશાસ્ત્ર' }
       ];
 
-      const deck = appState.fcCategory === 'all'
-        ? FLASHCARDS
-        : FLASHCARDS.filter(c => c.cat === appState.fcCategory);
-
+      const deck = appState.fcCategory === 'all' ? FLASHCARDS : FLASHCARDS.filter(c => c.cat === appState.fcCategory);
       if (appState.fcIndex >= deck.length) appState.fcIndex = 0;
       const card = deck[appState.fcIndex];
       const isMemorized = appState.memorizedCards.includes(card.id);
@@ -2244,26 +1445,10 @@
       `;
     }
 
-    function setFcCategory(cat) {
-      appState.fcCategory = cat;
-      appState.fcIndex = 0;
-      appState.fcFlipped = false;
-      renderApp();
-    }
-    function flipFlashcard() {
-      appState.fcFlipped = !appState.fcFlipped;
-      renderApp();
-    }
-    function prevFlashcard(len) {
-      appState.fcIndex = (appState.fcIndex - 1 + len) % len;
-      appState.fcFlipped = false;
-      renderApp();
-    }
-    function nextFlashcard(len) {
-      appState.fcIndex = (appState.fcIndex + 1) % len;
-      appState.fcFlipped = false;
-      renderApp();
-    }
+    function setFcCategory(cat) { appState.fcCategory = cat; appState.fcIndex = 0; appState.fcFlipped = false; renderApp(); }
+    function flipFlashcard() { appState.fcFlipped = !appState.fcFlipped; renderApp(); }
+    function prevFlashcard(len) { appState.fcIndex = (appState.fcIndex - 1 + len) % len; appState.fcFlipped = false; renderApp(); }
+    function nextFlashcard(len) { appState.fcIndex = (appState.fcIndex + 1) % len; appState.fcFlipped = false; renderApp(); }
     function toggleMemorizedCard(id) {
       const idx = appState.memorizedCards.indexOf(id);
       if (idx === -1) {
@@ -2276,17 +1461,15 @@
       renderApp();
     }
 
-    // =========================================================================
-    // 9. TAB 3: 'ક્વિઝ' (TET-1 PRACTICE QUIZ)
-    // =========================================================================
+    // ==========================================
+    // 6. TAB 3: 'ક્વિઝ'
+    // ==========================================
     function renderQuizView() {
       if (!appState.quizStarted) {
         return `
           <div class="animate-view space-y-4 pt-2">
             <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm text-center space-y-3">
-              <div class="w-16 h-16 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center text-3xl mx-auto">
-                ✍️
-              </div>
+              <div class="w-16 h-16 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center text-3xl mx-auto">✍️</div>
               <h2 class="text-lg font-extrabold text-slate-900">TET-1 ગુજરાતી મોક ટેસ્ટ</h2>
               <p class="text-xs text-slate-600 leading-relaxed">
                 જૂના TET-1 પેપરો અને GCERT ધોરણ ૧ થી ૫ ના અભ્યાસક્રમ આધારિત <strong>૨૨ મહત્ત્વના MCQ પ્રશ્નો</strong> — દરેક પ્રશ્નના અંતે વિગતવાર સમજૂતી સાથે.
@@ -2352,13 +1535,9 @@
             ${qObj.options.map((opt, idx) => {
               let btnClass = 'bg-white border-slate-200 text-slate-800 hover:border-indigo-400';
               if (answered) {
-                if (idx === qObj.ans) {
-                  btnClass = 'bg-emerald-50 border-emerald-500 text-emerald-950 font-extrabold';
-                } else if (idx === appState.quizSelectedOption) {
-                  btnClass = 'bg-rose-50 border-rose-500 text-rose-950 font-bold';
-                } else {
-                  btnClass = 'bg-slate-50 border-slate-200 text-slate-400';
-                }
+                if (idx === qObj.ans) btnClass = 'bg-emerald-50 border-emerald-500 text-emerald-950 font-extrabold';
+                else if (idx === appState.quizSelectedOption) btnClass = 'bg-rose-50 border-rose-500 text-rose-950 font-bold';
+                else btnClass = 'bg-slate-50 border-slate-200 text-slate-400';
               }
               return `
                 <button onclick="selectQuizOption(${idx})" ${answered ? 'disabled' : ''} class="w-full p-3.5 rounded-2xl border-2 text-left text-xs font-semibold flex items-center gap-3 transition ${btnClass}">
@@ -2387,27 +1566,18 @@
     }
 
     function startQuiz() {
-      appState.quizStarted = true;
-      appState.quizFinished = false;
-      appState.quizIndex = 0;
-      appState.quizScore = 0;
-      appState.quizSelectedOption = null;
+      appState.quizStarted = true; appState.quizFinished = false; appState.quizIndex = 0; appState.quizScore = 0; appState.quizSelectedOption = null;
       renderApp();
     }
-
     function selectQuizOption(idx) {
       if (appState.quizSelectedOption !== null) return;
       appState.quizSelectedOption = idx;
-      if (idx === QUIZ_QUESTIONS[appState.quizIndex].ans) {
-        appState.quizScore += 1;
-      }
+      if (idx === QUIZ_QUESTIONS[appState.quizIndex].ans) appState.quizScore += 1;
       renderApp();
     }
-
     function nextQuizQuestion() {
       if (appState.quizIndex + 1 < QUIZ_QUESTIONS.length) {
-        appState.quizIndex += 1;
-        appState.quizSelectedOption = null;
+        appState.quizIndex += 1; appState.quizSelectedOption = null;
       } else {
         appState.quizFinished = true;
         if (appState.bestQuizScore === null || appState.quizScore > appState.bestQuizScore) {
@@ -2418,41 +1588,17 @@
       renderApp();
     }
 
-    // =========================================================================
-    // 10. TAB 4: 'શોર્ટ કી' (EXAM QUICK TRICKS)
-    // =========================================================================
+    // ==========================================
+    // 7. TAB 4: 'શોર્ટ કી'
+    // ==========================================
     function renderTricksView() {
       const tricks = [
-        {
-          badge: 'ચાવી ૧ • શબ્દકોશ ક્રમ',
-          title: 'ક્ષ, જ્ઞ, ત્ર, શ્ર નું શબ્દકોશમાં સ્થાન',
-          body: '• ‘ક’ પછી તરત <strong>ક્ષ</strong> (ક્+ષ્+અ)<br>• ‘જ’ પછી તરત <strong>જ્ઞ</strong> (જ્+ઞ્+અ)<br>• ‘ત’ પછી તરત <strong>ત્ર</strong> (ત્+ર્+અ)<br>• ‘શ’ પછી તરત <strong>શ્ર</strong> (શ્+ર્+અ)<br>• સાદા સ્વર પછી તરત અનુસ્વારવાળો સ્વર (અ → અં).'
-        },
-        {
-          badge: 'ચાવી ૨ • લિંગ ઓળખ',
-          title: '‘કેવો - કેવી - કેવું’ પ્રશ્ન પૂછો',
-          body: '• <strong>કેવો?</strong> → પુલ્લિંગ (ઘોડો, પર્વત, હાથ)<br>• <strong>કેવી?</strong> → સ્ત્રીલિંગ (નદી, શાળા, ચોપડી)<br>• <strong>કેવું?</strong> → નપુંસકલિંગ (બાળક, ઝાડ, પુસ્તક, પાણી)'
-        },
-        {
-          badge: 'ચાવી ૩ • જોડણી નિયમ',
-          title: 'હ્રસ્વ-દીર્ઘ યાદ રાખવાની સરળ રીત',
-          body: '• <strong>‘ય’ પહેલાં ‘ઇ’ હ્રસ્વ:</strong> પ્રિય, દરિયો, હોશિયાર, કવયિત્રી.<br>• <strong>રેફ (ર્) પહેલાં દીર્ઘ:</strong> સૂર્ય, કીર્તિ, આશીર્વાદ, મૂર્તિ.<br>• <strong>‘ઇક’ પ્રત્યય:</strong> સામાજિક, ભૌગોલિક, નૈતિક, ઐતિહાસિક.'
-        },
-        {
-          badge: 'ચાવી ૪ • ૮ વિભક્તિ પ્રત્યયો',
-          title: 'વિભક્તિ એક જ નજરમાં',
-          body: '૧. કર્તા (એ) • ૨. કર્મ (ને) • ૩. કરણ (થી, વડે, દ્વારા) • ૪. સંપ્રદાન (માટે, કાજે) • ૫. અપાદાન (થી, પરથી - છૂટા પડવું) • ૬. સંબંધ (નો-ની-નું-ના) • ૭. અધિકરણ (માં, પર, ઉપર) • ૮. સંબોધન (હે, અરે)'
-        },
-        {
-          badge: 'ચાવી ૫ • ભાષા શિક્ષણશાસ્ત્ર',
-          title: 'L-S-R-W ક્રમ અને શ્રુતલેખન',
-          body: '• સાચો ક્રમ: <strong>શ્રવણ → કથન → વાંચન → લેખન</strong><br>• જોડણીશુદ્ધિ અને એકાગ્રતા માટે શ્રેષ્ઠ પ્રવૃત્તિ: <strong>શ્રુતલેખન</strong><br>• પ્રવૃત્તિલક્ષી શિક્ષણ: <strong>પ્રજ્ઞા અભિગમ</strong>'
-        },
-        {
-          badge: 'ચાવી ૬ • GCERT નવા પુસ્તકો',
-          title: 'ધોરણ ૧ થી ૫ ગુજરાતી પાઠ્યપુસ્તક નામ',
-          body: '• ધોરણ ૧-૨: <strong>કલરવ</strong><br>• ધોરણ ૩: <strong>કલશોર</strong><br>• ધોરણ ૪: <strong>કુહૂ</strong><br>• ધોરણ ૫: <strong>કેકારવ</strong>'
-        }
+        { badge: 'ચાવી ૧ • શબ્દકોશ ક્રમ', title: 'ક્ષ, જ્ઞ, ત્ર, શ્ર નું શબ્દકોશમાં સ્થાન', body: '• ‘ક’ પછી તરત <strong>ક્ષ</strong> (ક્+ષ્+અ)<br>• ‘જ’ પછી તરત <strong>જ્ઞ</strong> (જ્+ઞ્+અ)<br>• ‘ત’ પછી તરત <strong>ત્ર</strong> (ત્+ર્+અ)<br>• ‘શ’ પછી તરત <strong>શ્ર</strong> (શ્+ર્+અ)<br>• સાદા સ્વર પછી તરત અનુસ્વારવાળો સ્વર (અ → અં).' },
+        { badge: 'ચાવી ૨ • લિંગ ઓળખ', title: '‘કેવો - કેવી - કેવું’ પ્રશ્ન પૂછો', body: '• <strong>કેવો?</strong> → પુલ્લિંગ (ઘોડો, પર્વત, હાથ)<br>• <strong>કેવી?</strong> → સ્ત્રીલિંગ (નદી, શાળા, ચોપડી)<br>• <strong>કેવું?</strong> → નપુંસકલિંગ (બાળક, ઝાડ, પુસ્તક, પાણી)' },
+        { badge: 'ચાવી ૩ • જોડણી નિયમ', title: 'હ્રસ્વ-દીર્ઘ યાદ રાખવાની સરળ રીત', body: '• <strong>‘ય’ પહેલાં ‘ઇ’ હ્રસ્વ:</strong> પ્રિય, દરિયો, હોશિયાર, કવયિત્રી.<br>• <strong>રેફ (ર્) પહેલાં દીર્ઘ:</strong> સૂર્ય, કીર્તિ, આશીર્વાદ, મૂર્તિ.<br>• <strong>‘ઇક’ પ્રત્યય:</strong> સામાજિક, ભૌગોલિક, નૈતિક, ઐતિહાસિક.' },
+        { badge: 'ચાવી ૪ • ૮ વિભક્તિ પ્રત્યયો', title: 'વિભક્તિ એક જ નજરમાં', body: '૧. કર્તા (એ) • ૨. કર્મ (ને) • ૩. કરણ (થી, વડે, દ્વારા) • ૪. સંપ્રદાન (માટે, કાજે) • ૫. અપાદાન (થી, પરથી - છૂટા પડવું) • ૬. સંબંધ (નો-ની-નું-ના) • ૭. અધિકરણ (માં, પર, ઉપર) • ૮. સંબોધન (હે, અરે)' },
+        { badge: 'ચાવી ૫ • ભાષા શિક્ષણશાસ્ત્ર', title: 'L-S-R-W ક્રમ અને શ્રુતલેખન', body: '• સાચો ક્રમ: <strong>શ્રવણ → કથન → વાંચન → લેખન</strong><br>• જોડણીશુદ્ધિ અને એકાગ્રતા માટે શ્રેષ્ઠ પ્રવૃત્તિ: <strong>શ્રુતલેખન</strong><br>• પ્રવૃત્તિલક્ષી શિક્ષણ: <strong>પ્રજ્ઞા અભિગમ</strong>' },
+        { badge: 'ચાવી ૬ • GCERT નવા પુસ્તકો', title: 'ધોરણ ૧ થી ૫ ગુજરાતી પાઠ્યપુસ્તક નામ', body: '• ધોરણ ૧-૨: <strong>કલરવ</strong><br>• ધોરણ ૩: <strong>કલશોર</strong><br>• ધોરણ ૪: <strong>કુહૂ</strong><br>• ધોરણ ૫: <strong>કેકારવ</strong>' }
       ];
 
       return `
@@ -2474,14 +1620,14 @@
       `;
     }
 
-    // =========================================================================
-    // 11. INITIALIZE APP & LICENSE GATE
-    // =========================================================================
-    loadSecurityState();
-    loadState();
-    updateHeaderProgress();
-    renderApp();
-    checkLicenseAndRenderGate();
+    // ==========================================
+    // 8. INITIALIZE DEMO LOCK & APP
+    // ==========================================
+    if (initDemoTimerSystem()) {
+      loadState();
+      updateHeaderProgress();
+      renderApp();
+    }
   </script>
 </body>
 </html>
